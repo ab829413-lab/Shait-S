@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>سطر وشاهد</title>
+<meta name="description" content="اكتب سطرًا واحدًا عن نشاطك، وأضف صورة، واحصل على تقرير شاهد أداء وظيفي جاهز للحفظ بصيغة PDF.">
+<meta name="theme-color" content="#0e5a4b">
+<meta property="og:title" content="سطر وشاهد">
+<meta property="og:description" content="اكتب سطرًا عمّا نفّذته، وأضف صورة، واحصل على تقرير شاهد أداء وظيفي جاهز للحفظ PDF.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow column built for a phone, a segmented bar of the 11 elements on top, bottom tab bar, paper-like report preview. */
+:root{
+  --bg:#f2f4f3; --surface:#ffffff; --ink:#14232a; --muted:#566a70; --line:#d6ded9;
+  --brand:#0e5a4b; --brand-ink:#ffffff; --accent:#b9770e; --accent-soft:#f7ecd5;
+  --danger:#b3261e; --focus:#0e5a4b;
+  --font-ui:'IBM Plex Sans Arabic','Tajawal','Segoe UI',Tahoma,sans-serif;
+  --font-doc:'Noto Naskh Arabic','Amiri','Traditional Arabic','Times New Roman',serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1618; --surface:#162226; --ink:#e6eeec; --muted:#9bb0b2; --line:#29393d;
+    --brand:#4fbfa4; --brand-ink:#052018; --accent:#e2a94a; --accent-soft:#2b2312;
+    --danger:#ff8a80; --focus:#4fbfa4;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.65;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto;padding-block:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.35;text-wrap:balance}
+.h{font-size:1.35rem;font-weight:700;margin:6px 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand b{font-size:1.5rem;font-weight:700;color:var(--brand);letter-spacing:0}
+.brand span{font-size:.82rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;color:inherit;font:inherit;cursor:pointer;min-height:64px}
+.row:hover{border-color:var(--brand)}
+.badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg);border:1px solid var(--line);color:var(--brand)}
+.row .t{font-weight:600;line-height:1.4}
+.row .m{font-size:.82rem;color:var(--muted)}
+.dots{display:flex;gap:4px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--brand)}
+.seg{display:flex;gap:4px;margin:10px 0 6px}
+.seg i{flex:1;height:9px;border-radius:3px;background:var(--line)}
+.seg i.on{background:var(--brand)}
+.seg i.full{background:var(--accent)}
+.big{font-size:2.1rem;font-weight:700;line-height:1;color:var(--brand)}
+.sumrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--brand);
+  background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.block{width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns .btn{flex:1 1 140px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input,textarea,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);font:inherit}
+textarea{min-height:104px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,.btn:focus-visible,.row:focus-visible,.tab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:8px}
+.chip button{background:none;border:0;color:var(--brand);font:inherit;font-weight:600;cursor:pointer;padding:6px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.thumbs button{position:absolute;top:4px;inset-inline-start:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:1rem;cursor:pointer}
+.note{font-size:.84rem;color:var(--muted);margin-top:14px}
+.tabs{position:fixed;inset:auto 0 0 0;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);
+  padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px));z-index:5}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:.78rem;font-weight:600;min-height:56px;justify-content:center}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--brand)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.ov[hidden]{display:none}
+.panel{background:var(--surface);border-radius:14px;padding:18px;width:min(440px,100%);max-height:90vh;overflow:auto}
+.err{color:var(--danger);font-size:.9rem;min-height:1.4em;margin:6px 0 0}
+.toast{position:fixed;inset-inline:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;z-index:30;text-align:center;font-size:.95rem}
+.toast[hidden]{display:none}
+.lic{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.lic.on{color:var(--brand);border-color:var(--brand)}
+ul.ticks{margin:8px 0 14px;padding-inline-start:20px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted);text-align:center}
+
+/* Paper: always a white sheet, in both themes */
+.paper{background:#fff;color:#14181a;font-family:var(--font-doc);font-size:17px;line-height:1.95;border:1px solid var(--line);border-radius:6px;padding:20px 16px}
+.paper h1{font-family:var(--font-ui);font-size:1.35rem;margin:10px 0 12px;color:#0b3d33}
+.paper h2{font-family:var(--font-ui);font-size:.95rem;font-weight:700;margin:14px 0 2px;color:#0b3d33;border-bottom:1px solid #cfd8d4;padding-bottom:2px}
+.paper p{margin:4px 0}
+.d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:3px solid #0b3d33;padding-bottom:8px;font-family:var(--font-ui)}
+.d-kicker{font-weight:700;font-size:1rem}
+.d-year{font-size:.82rem;color:#4a5b5f}
+.d-code{font-weight:700;font-size:.9rem;border:1.5px solid #0b3d33;border-radius:6px;padding:2px 10px;white-space:nowrap}
+.d-info{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 14px;font-family:var(--font-ui);font-size:.9rem;margin:6px 0 4px;line-height:1.6}
+.d-info dt{font-weight:700;color:#3b4d51;margin:0}
+.d-info dd{margin:0}
+.d-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.d-photos.one{grid-template-columns:1fr}
+.d-photos figure{margin:0;break-inside:avoid}
+.d-photos img{width:100%;max-height:300px;object-fit:contain;background:#f1f4f3;border:1px solid #cfd8d4;display:block}
+.d-photos figcaption{font-family:var(--font-ui);font-size:.78rem;text-align:center;color:#4a5b5f}
+.d-sign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px;font-family:var(--font-ui);font-size:.9rem}
+.d-sign div{border-top:1px solid #14181a;padding-top:4px;min-height:44px}
+.d-foot{margin-top:14px;font-family:var(--font-ui);font-size:.72rem;color:#6a7a7e;text-align:center}
+.cover{display:flex;flex-direction:column;justify-content:center;min-height:240mm;text-align:center;gap:10px;font-family:var(--font-ui)}
+.cover h1{font-size:2rem;color:#0b3d33}
+.cover .line{width:90px;height:4px;background:#0b3d33;margin:8px auto}
+.cover dl{display:inline-grid;grid-template-columns:max-content max-content;gap:6px 18px;margin:18px auto 0;text-align:start}
+.cover dt{font-weight:700;color:#3b4d51}
+.cover dd{margin:0}
+.idx table{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:.92rem}
+.idx th,.idx td{border:1px solid #b9c5c0;padding:5px 8px;text-align:start;vertical-align:top}
+.idx th{background:#e6efec}
+#printRoot{display:none}
+.card + .card{margin-top:12px}
+.sample-tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.steps{padding-inline-start:26px;margin:10px 0 16px;list-style-type:arabic-indic}
+.steps li{margin:6px 0}
+.paper ul{margin:2px 0 6px;padding-inline-start:24px}
+.paper li{margin:1px 0}
+.chip.col{flex-direction:column;align-items:flex-start}
+.legal h2{font-size:1.1rem;font-weight:700;margin:18px 0 4px;color:var(--brand)}
+.legal p,.legal li,.legal dd{font-size:.95rem}
+.legal p{margin:4px 0 8px}
+.legal a,.note a,.panel a:not(.btn){color:var(--brand)}
+.legal ul{padding-inline-start:22px;margin:6px 0}
+.legal dt{font-weight:600;margin-top:10px}
+.legal dd{margin:2px 0 0}
+.legal .en{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);text-align:left}
+.legal .en h2.h{font-size:1.2rem;color:var(--ink);margin:0 0 6px}
+.legal .todo{color:var(--danger);font-weight:600}
+.legalnav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:22px 0 4px;font-size:.88rem}
+.legalnav a{color:var(--muted)}
+.back{display:inline-block;margin-bottom:6px;color:var(--brand);font-weight:600;text-decoration:none}
+details.en-sum{margin-top:14px;font-size:.9rem}
+details.en-sum summary{cursor:pointer;color:var(--brand);font-weight:600}
+details.en-sum div{margin-top:8px;text-align:left}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;padding:0}
+  #app,.tabs,.ov,.toast{display:none!important}
+  #printRoot{display:block}
+  .paper{border:0;border-radius:0;padding:0;font-size:12pt;line-height:1.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .paper h2{break-after:avoid}
+  .d-head,.d-info,.d-sign,.d-photos,.d-photos figure{break-inside:avoid}
+  .d-sign{break-before:avoid;margin-top:16px}
+  .d-photos img{max-height:46mm}
+  .d-photos.one img{max-height:62mm}
+  .sheet{break-after:page}
+  .sheet:last-child{break-after:auto}
+  .idx tr{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<nav class="tabs" id="tabs" aria-label="التنقل">
+  <a class="tab" href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>ملفي</a>
+  <a class="tab" href="#new" data-tab="new"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>إضافة شاهد</a>
+  <a class="tab" href="#profile" data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>بياناتي</a>
+</nav>
+<div id="ov" class="ov" hidden><div class="panel" id="panel"></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="printRoot"></div>
+
+<script>
+'use strict';
+/* ---------- عودة الزبون من صفحة الدفع (يُقرأ ويُمسح من الرابط فورًا) ---------- */
+const RETURN = (()=>{
+  let r=null;
+  try{
+    const q=new URLSearchParams(location.search);
+    const key=(q.get('license_key')||'').split(',')[0];
+    const status=(q.get('status')||'').toLowerCase();
+    if(key||status||q.has('payment_id')) r={key,status};
+  }catch(e){}
+  if(r){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} }
+  return r;
+})();
+/* ---------- إعدادات البائع ---------- */
+const CONFIG = {
+  APP_NAME: 'سطر وشاهد',
+  FREE_LIMIT: 3,                       // عدد الشواهد المجانية
+  PAY_URL: 'https://payhip.com/b/WsqY3',                        // رابط الدفع: الصق رابط الدفع الثابت من لوحة Dodo كما هو (أو رابط Payhip)
+  PRICE_TEXT: '٩ دولارات، دفعة واحدة', // غيّره كما تريد
+  SITE_URL: '',                        // رابط موقعك بعد النشر (https://...): يعود إليه الزبون بعد الدفع ويظهر أسفل التقارير المجانية
+  SUPPORT_EMAIL: '',                   // بريد الدعم: مطلوب لقبول حسابك في Dodo ويظهر في صفحة الدعم
+  CONTACT_URL: '',                     // رابط واتساب اختياري، مثل https://wa.me/9627XXXXXXXX
+  SELLER_NAME: '',                     // اسمك أو اسم نشاطك (اختياري) يظهر في الشروط
+  PRICE_EN: 'US$9, one-time payment',  // السعر بالإنجليزية (للمراجعين وصفحات الشروط)
+  REFUND_DAYS: 7,                      // مدة الاسترداد بالأيام
+  LIC_API: '',                         // اتركه فارغًا. ضع رابط Worker فقط إذا ظهر الخطأ E-NET رغم أن الإنترنت يعمل
+  SALT: 'sw1:',
+  HASHES: ["668ba4069cb10b39994975449182ebb2c0b1a35f039f3edc0eb419ba96fe10e3", "bfa1295b0ff2b26b5cdda525feb13fb505ace114d0fad5ada5fca476f739bad9", "b0d231adcc99d8746663f509b10701dfc4c39dda27e8d4e7a36f46847708c7ff", "f8bf1f41be806732cbf10d49f9ab53cd5ea2da4ad22d1890334ee0614a2d05f7", "e091dc0c9f9c5ec4388172e68d8d33a73b7e5786d2cb3464ab780390cafde199", "1dc6fbc0fa137784c0b0b2e438a1968056cf5b4cda28a8c414cf070d31f77494", "6f43b443a4ac29cc9d666b42a4a5d7190403a9358afbb3b7d1d78fd6f59469b5", "45113aa188d9f14a03c000317ab2dcbb4859c6bd62f7e221220f369de5707a50", "902a2e59a91dcce548ad3a05d9b51aae58aaa3d042afcf8806b354dcafdad85c", "8e53120ef9f35aca0502eecbee792e1b862c3b94f4acb30d454e055ac132eba9", "1e8c042004f647cc4239e4208f06df9333d08aaf39d3768f7d200e0c2aba0750", "132572ef2702b32b70853ea938a1651cc263ff080759be7bf847675cc5b85438", "934a0570d1bf2db0e883a6b07e562bcf1838fc37f6f7af54137fd9d3ed8ab062", "9086564cf93094940d79aea4d52f231c303cb271e235e4f2842e0218caafa90c", "80368de2f9f870c63ca8d93404ca96bc0de73ab359a6c8bdf68880cde2bc56b4", "625e330b7d093f7bec8b8dfe2e82949a2503ccff8b0b42b06c0c4ff6449474b3", "2d970da84425ef714000ee2df8aa18b7c3b26b7f88f2d9aa106ef36984bce2b0", "1ac065468e6e7d45a34bb9c2c9cbd7ee0fb9e2e20612b01e9dc8131d231a9b7b", "2574eb771d5b7bf5df71b5adda19c35a16b366762941a01983acbd3036627ed8", "3b93868fc8d20f725b94f9d6771540c0ebad3799413f0ff87273c9d1cbcee0eb", "9480f5f0c44d2df2b76ea4d0af2e7b54790bdec072cbc04c1daf1fff4194bd35", "4c96d58689aa90419a7159132ea2ac4394afddeab96fff6bc72126dfddfd0fc0", "18de8fe1f0c73df6b5a0b8ce5df5e93befffe287fd90922563687920c8450630", "7b294a9c6822da7ccaf1b84bd3a3a575b6db4efaa645c593663b95788297779a", "6b5ad17671bfa2e32505125a7c25d1c4571bc64593727159516c14cfa6255c84", "eb579d27585dcb5952dd3bf26eefec5302731acd50c69386a33f8c7d7d3eca6c", "455b368e74c004eaa21a8b7a8553ccbd319a103118120b4801bbda90508de8b1", "b1d94c9df07e13a91134fed004d574795e5e127f0b9626bebdde3a6e932247f9", "409142f5620a266feeb07f25967dc550f04e1a19960a0ab5fe33e620d8e07667", "9dcf2a9756f3a17bdb666d8f5eff98b13db186fad7870efbb8dc4ee836ff8178", "712fa1481f2c2339cf22ce0ec7371c6ef59848483aa542d49099d1d3f9d27f9b", "23d08fa657df08677a1b14e35093c48b793584b7c52622e3b1cddc8d0b269108", "657d4863fb964ae28d08988f53697466003e67ae1cd809a198ef40c082d7ed0a", "1f5dab43b0ba55151f79ebff6118550e316ccc39bb8984c8b2643ff6cc99039b", "5d9a5685080fbf2f879a61433955e2f93e028d7f4662b745990e828a295539ae", "e5c0a04d1f01df60f510d73d6c683608ddac8551295a87c424e2d8aadabff1ce", "bc92dea4432f716d3df0d9fa71e906249473f9913b417c18b0be2dcfa5d76998", "bd242a94547a6cf5a12a367c490415d91b38840e7356dd5aeae8ea371011f369", "952100b379c51913b2b5ff037c907c715207684d70c5c6fe52b6a582f63ceea4", "a895c6b37f725b10c18fca01b0001f23a3d8673fa3763414e90080841a7fe3a7", "6b9c81a773b6757b75cdf59d233a891dae55c9df64520382e4d5b8e3c0885368", "fb1c6dc788bbddd60ebbae192b22bccb008a629ac070a954451d77f14696d807", "047eb1817b47589962647515d501b14878f4de5a0b4b5b4617aeb962bc8e9e3d", "1ec7a89425c4d53baa7eeb6bf441a69cf5bf2b62bd2ea18203d504ab0a0b727b", "07084ae4ee6747ea9adbcd7e30e090800d9bedc2006e0bd2bc13370145cac00a", "6c32a6c40ad108b921fece1aea8c26a9c7a2a37d719771217ba0cbfdb491ba1f", "b70730eb1e2388faf1fdd98e0853511e911a292a29db0df64842ab578912c789", "8b06d3a75753b2c2a0298fd1f3e0d8c2006e279eeec2b0405d8cde5e4f818e4a", "6a5b01245f946bd1f2770598f208ae8eed67dcd030d50cd37ed0c2dfebec365c", "373387bd3592c7943f3fa7be5110ab7af3a76cf5a84c0c9c9ba1ef5c57dea9a4", "813435f89b81eba5b1f49f2f883bf4781a00297376cab02791dd7b35baa55ce7", "bded34faff5a136ef56da6d95a694da5398d6ce62a1ddc199c329d5eaa48b9a2", "6376761f42cc65de9f48dbd17391295f981898912c89b1d1415b4f0a690416b1", "709b2d71e272edb88e48edaf2a7b3b80448bd217287b02e5c68d413d548e221e", "81bd5bc5a515351ef1b4728665225b84151f747e0a4b29a034830821b1474f72", "1fcf8bebd56c1c1744efc672df00cc50849472605da0b3aae576d4ef3e744fae", "e2cd44c6bc33d8da59547960f4956b37baf6c0c492cc3662ac1377f46891b85b", "399fab9c68f35ca9fa1f9172666f1a4d8410e4ffda0b3c236ee8d0d17081a91f", "7a0e7e61d170b7c2eed2eab702d2be69c67f1160199c6c356fc25dd30ee5803a", "454b59eb04a40f2f171348469098528538282fe4975638bc12ccb18cf66afdf1", "d7d9b0af762342c9d6170f7f40147339cccacb3e0046a71362c6b37574b5bcc3", "dd6a4195a62dab00446f7fa33fa176f482749e62e2cb029ea030c8d57751494e", "251386cf22d87132436ad61850867bed4edc0d2d6f1e43c948277b3391364284", "5bacb6b537ae1ce79934b4eef4e7e51398fc16414823c1193c347897cd1cd605", "88cea57e14ce1265a4991f91e9309b5916a3b6fc101fa6cfaa3cb4ebcae259ab", "a9a8d1efab4dc9e7c34c2b1e49f9402dc1dfd0510784f8925e5d57d40dddf7ac", "9483b18cb9cdd329208f8efe55c5d96f38708ac4b639ebada21a6189beacb616", "58e6c7659370a0dca484510f4722a90bfffe81b466e30a641d393ac1eeec2a7a", "8ac4ef19077d29e5102cb236b205e3a26d485c70afa0b7e7c7ab3ee7047591ff", "87575b82fd4eb2738febdcfca656b4ac7fa5f87ff73490953ee0425066f129ab", "73582400d93c98163fcc57214763f7273634bbdf21272c493f473339655c5b10", "f3e04c07fa7643507adcabd33d0e98eeb86ee40c7ba943e040946a76aef68a41", "feaa6271eae6260d21294611661a2edff8f4618c3fb894aa273f0efa155d5e26", "bc3613bf5027d5faa9390d9da871d32a443298d8c0828b58633e5fd44e9eca11", "0ee91baff772447ac055def8673e7f24a837edc81f42bec907a070d255abc586", "4ee1f86edee5a6de8a7de2f43e62c2832f899026e89cb26319ea83f7661b0778", "1049f2d996f5f7e45ea6e2ce812cc2dea69bdb293b56791734cb1a45db7d0c23", "b154417b3a74929e79c43d145067d82e6ee8d93ccfc5465a4f449c27d789a264", "9ccb002dea1fe2a30b9b5bd74ef1be1810a3378f0b0aef7318fea26a28719177", "2f209566a84b774ab9159ecbf7ea041b1473fb8e9eb7e18d422fffe40e1cf79e", "c84c8fd5b770ca822231709c48f112a686e6e11912a738aba98c36a00cf2d771", "4cfd8befcff51a3412bbcdbe5ecb5575584bbcd20325008c5d1f4ca52619786b", "d6566529b7b940fddecd98bc9ac7715b44d684daf1478fc6079581b10768a5a2", "f714ac9411f07aea1148434ac76f30a55133de35404c29f5aa703ce96873113c", "5aacd09597837666f1c5e69d76935e136e26424c5cda7217a7768b28a8593d07", "91a74658d76d9cee094af49ee43a1bd7f29e9571fd5bf38fdbccbd59d3485ee0", "a8f11c873b8a4b6ea1450cbe1ab5228de7638615da0ce58a24853bb4b4ddaf3b", "28fc4cef07f3b6fa85d8553c6cc884c5bff8a920c5e1941da795617dad98ca04", "24023adbc2620d36d481f435a6f0c342060ba66d958358e9661da25ece1abcb7", "a5a662e30cf4c61f2cf3980412bbcf007842ea9827330b1f0ac88b27737f5fc5", "9d86ab928398c588585dbe2464ef65ef672401b2dab5c5cfbff08c1b266f7343", "7b2ff7e125be46a958e0d512c0c73b8192c794c79ed55a883221a858bf460d92", "8b750f8ca9d3d0358770df07f9f302745cecd6d2a7c15f7dc3a26f21de2a687f", "2350574b545a0ba9d84faf2f2944a859d0597986bd1f51108c951be3d6d6c4e6", "35119cbbb791f4f42c8a260df1a11e378d6e13c464877563c9f56256124cec0e", "978e526adeacb45c9d2a1c6903bb5456269d61d2ffbbfdcc823f6deb5b80119e", "b015ade752fff900b13a6087aa9d535274d1a98285bed629aab8bd1a45e9d192", "d157d3b576300d101376ed764719b553dcbdb1a6703873e3d223342fc5a901ba", "4a9838df8a3cf65909ac40a0039dcf4b1036efa6476050066d5cf9de219090cb", "77ac2f344b6eb8665831590d26fe562ed80fbb252274fa23307f0c7c2303c335", "55709b4e31c37e047e42f8cd3bbde3fa0b97cc11035e2bb070ddf67426c88d4c", "98c88733ee07f783bb235cb97d71a66cd99eb0c8ac48be6309a553b1b332ca8a", "8406047ffacf662743bee5b832e6a287f08ede05b73cff03b637d191b65f0d2d", "762866f0b7607ed910559684d31e414cd80203524c06c322278d18e2f6f22f2d", "fd400deabea8c96df4d421418db5e339039cc4ef3be192b0897a71a9c58c6471", "a276ed4eb472ec5324921580cf6e0215a76c18a529152d1d24ea692702a00594", "32ad521dca9e2a942076a9ecaec50ee72590c087c381096815008d381e2c62cc", "061c574533db395bb06179a413d9137d695e57f084bfbebf64a3f466af3dafb1", "70ab472017cad85c6ebb6a7f0873b4d8a92c19272d7c4f7dc30011a9712bee94", "aa2ebf41d99738c0e6705813ab51ba2b17487d0c11a36ff73f24863f8e748d3c", "310025927c07c920685f9fb6e8625c347cdb377a4d3c18ccd010976990d0a234", "6953e45bbc07435b5c641ad1a9b265dba31f7c99b8d6fd31b0a931bbf279bd7e", "49c8db41422729db58ce2710d92b479e94850091351dcb32c93d75f5b025607d", "1e684987299e2bf3b0a95744ef8dc5562fa8bad524580e389b9a2d9c701000b8", "2d37fceb937a0ebcac81216e8c34eb2770e77147c34b09cf79d2fd344b81ac2d", "2d6109c9db8ec708d9f6d94d36fa2ae35780888d2f6abf13808f30e6c7bce5e0", "f91e0e569f3b5cc248675c457ac0f6a7a2292d0b3a65b48fb3238aa84fcd0efc", "a64e7ab5991d8750acaee7cff6d135f7a4afb4e9a76e184677a2fd1d9677e4d5", "f54b2377fedf9680c28fece97a12702e5003b5c496f4225423fde1b668c44d21", "b4387fb5b12046152ed02e5311dce40d07486911acb98e5af63d4371315f6f89", "fe7f307bbaaef4a71ff0b80a64caec59ef2dec7c4e701a101db4ead4a1d84d99", "dec5f81204259bc8ff873757f8f79e7e7e6972eea54557d3b1a091dbb25b30bd", "5232b6d1df383293801453b0a9de2a307ab06b639656aa835922a27e9712b215", "2b530a4a67984cfd0cf0442fe772b53d6a079529101ef09126edaee9f013de67", "673207775eb288510a59a226e589aa29284eb91c17e5d6cc00b4830c59b393e7", "ae0aaf29d868a503e311b09ce1974c7a1a87ebff8653153a3a17cbc6d0b8afc1", "ac5b04951ab5461e2800935d06f93ad4c8943e204860cd2935285b238fd7f092", "d7526fbefc24268c4cda6ce44093ff26f332c3bce2adf0f5d347ab0b15222100", "59d9e16a8a265a445258e046729f3703b5b8dd4cc42cde1736b3a899de5d8bc2", "8a540c9bf8a1590fe86bee2299ca686a0c0fcf239eaf11aaf778c81daba15e00", "76140968b051e04e84f4b908b68255dda8245cbd87c128baea4b6ee3f6b06d06", "3daea7924c3a2c77a75ec164e47e33bc13f34ff674127da900a7c589625bb994", "a94c0a746321efa2cef6d9f4f636fdddcda08cd7de8ceece1ae683d665d25550", "9853eae0ca365e1529fa31790068ca942b179037a2d2119f7f7e05e3f147a182", "8113abaca70c42ddf4550fa7c76292a944dcf159d4e200dcf2f9226e1970c61f", "15276f0ad6d862ea72e52dd9d50d543f3d47f882e81be90790da5fe71b6486d7", "88ddf987e1172fd0aa6b2848744b2c6b180dfcc50bf7d5a0cfb73d3509de94ec", "3944294153dc0b0d250ad030362772572475664ba5133bc6a15a84eb41433d17", "f82d8d6f32882c156e76db05f1334f109b8d7a7e67cbf2a419ddae1cdd4057b3", "5931b62faf4058ac7efa66ae12539e8406b11ac30dc5fb70bb84b3e369b188bc", "ed0d37b968372cfa4af561f0ed9c8f964242bfa16057bc08d94ae56b2830813c", "9543cd8cbe6a481027b995202c67ef06b055cd806b7739313325589b237485c2", "74b131b305331fc569ef4ff45604842f7f7577622cfe53fc4253056b39ddd28b", "09375515781d46b9b7b6c361cd293bfb70e6fdf7ec0a58880e526d08c8ba672b", "3c0648565a07d163ece0f93ce75660ccb265de7289d970a0a29c09296921f88c", "7683e839968a3fe531198b3a115e604f0bf9685d052368c2f83ccffc4ecfb028", "d0437e38e0ec88f677118ba5929d54d05fb4d9a89e406b2cf28a6829ea7b4040", "2961e9dd94c18ad2382db791b27d2aa2e2b71f66aeac7e1879472245bf9679a7", "9cf1c4380a7d2877d73b87ed905486dd46a6b6152678be8b7aba4549f3633d91", "4129a6e17d70dd65f2ebad67dd49f7d662f1046f93ef29fc4266d0148bd70d16", "414d59e62f57464d4ebe7fc439c165eeab15e616584b7e944efaa35b630a58f4", "959bf209a949ba5c52a3e6673b78ce8ff20b17c9390a52e8f90334d71d923b1b", "711c86eef9afabe9cef50c83827d121c0044679e6d167d01a1e6414307279160", "53406152060bc7d3182b31d43e213178eb22b0fe9c4659032122e4bf04369afb", "7637208bceb226e3b2f7c1a466971bd3dd4c1d3e426e5aaec6eaec4f93b3bfdc", "bbd7ae4af58e97c1e19f60c682eebd18d21597cdb52e6d739e6fcf236db3684a", "aaf197b6eb3fe5171d660f7a2aa3bb2928cb8fb33a00670e5eeff0d013a9ff29", "8e54fb217ace73b698f2b427310b7a3313477a95f9ffcbb4921bb9c56a36cc8d", "2f818b99c49786fe6453f76692bb753cc16733dcde5f70be5b7a0f6cdd045e56", "d0dd8a79c7ae8dfc04715b011ae301ff91da40e97d6f56b76199e737db1378c0", "a6e18fca508606a1efd0e49cbf0e98533ffc95d939b3511e261c1dad9edf172d", "44f7f7a8386fa062c25622d84ba6a8f0612f710e1baa6134e189683515f0e2de", "d62b7b7f26d1d2cea227bdc1eed534f84b015526ff5a51809c714657262ccc91", "e0d1e2002d2fb66e39c4e92a823fdc5f9facd84648863ad7e6210def6033d861", "ac6bc5b3f489b6de5aa5f955a27b8847b568ed931fa5be467e5647c908ae1198", "e9fa34a021598f22eaac477d59e45ef8b0c9d66b5f82a2a7669a1b25b2d19c79", "acd7a381615a64f320cd97a96dadd8a9490bc1b701ca2587840cdd9bd494f86d", "a51cde10cea9867e45c1fc44dcabe2c505d10e310d69b1edb96644d74fbc9cc5", "8987adfcd30e3a0095aedad88b1dae3c678c27425633a63cfc2cc293a926f1b0", "4bd403c84d15086176c72333e43fc2b6d6c6683c591d026ed75712468525c619", "8a3de83fbd2cf6cf81092087f5f547da5691548c1ca9baf4b0ef9a8c2b6213a7", "4c29d3f8192615170aefbd5e69767cc0f5ec0922428797471ca193b01da0752a", "7f9932f4b31bbeaa0ce826e8e77ad2526c8a2137d301429568c5faa8c8bb4ef8", "46e138a5521206176298cfec8da217bdce1a68b06006e17ba2be7b37d46af65b", "0eb7e576e842316c68f2b690bea8283061878b51290a710445ce1dfe5168cc84", "5701dd89e945b9cf3346141ab55cd2c1e03da27edba477562e86d2b26f3220fb", "d2448a7be4b817a80c2c7855caa2d1d1b0ab1b392ce4156e8eb135fc04a85a7b", "b6ed1f2533f2da347238dbc02b696074006357c2e3741a7e8aace221c981a8d8", "423701dd33161052f548bcfa8a8c13deb8e49d48d76e910e92efa970042bd23c", "aae393f099b5043643a9300b4e144c331bad6fe623ba967ef76331f67db5eba6", "ab772dff5d139711e2d8674fe4c61d530569cc3a7562b49f19c09208aaae17d3", "40e8466b1ba14a228ae1bf900cc718a6817e223e824745f99aba70d05c27ca2c", "fabe75774673cbbb1c4ed284374f9fa3bd2f89b2c7e8de333835b5b52da926c6", "52209264b4cadc381b4c5273aea83216fa1baf708ace2589473afce926cc00d3", "780a64c5c6bfab3e590de74209fe493c58fedefc206eb8045ae0246fd26c287c", "9f7caf0f4b30cebefc568088e432067ef1848b313f5443d444b21cf24bdb70a3", "39fd7e8c4f00cb0622c5b245edddd4f103fa69d1d046015a83a49b33002cddf8", "ed002de97169b32480c9e26fc571c8298a376b6d30589b976b3fc7e40eb64065", "7c2de6e06983c611aa4209b72547ba9b124277ba55cfd7699b494a075e57cab7", "d68c53ad3b4e1e9fe3501896f177d5e9a32c542e9c91a099bdd3cfefa7ff478a", "ad016a6e2c447218421c5353ff4818ebff65f82125ec291a3c8936b18b231460", "1a6eee4d323405a18aebaca40db8d1f9071c5ac77c40f49e6b9188376c72df0d", "5552c4b963d2236b08422acc8fbca8eff4765de2ca4d09e57f648421a1e67249", "bfb492592c241796c8445d597e4e28c132be223025d58e12e46dcd74f9afe8a8", "85ca569f9764b490e9c2eab930cd8fd8de435c98ff769d3bd85ad4c61f0fbe4b", "815561c4a35abb8374a459a0f66fc697c53923865ca96fc12ef91264a6b4c289", "580309ca6adbb49b31bdea530f391984aaa885897b4e4aef8d75de6dbd7938fd", "8f9eac24d5d8c2ae24ea7e37f7890f08830fd5477951a1b69f6cf387b130dcd1", "e377ff8236db4e8f296c92f7e96ab692eb3079a6941118226b00db3407534c92", "c93979ca813eb40274003f92c5e285502a917f3ec54dcc8e87b3acabf8ac01dd", "0a125d2ad69a9ffd410d25d59ebfb1417346e716141a45e3c3ec1d2360ef3118", "4466215ceae356e76949d8cbc3e5a461679415fb77f58a66cf6a4fc86d777fca", "5684bbc9b1a1b147216ef665805865988588c2798e96a414775b7d0ae999f7e0", "2e7468f1fdc2ff4a9524a680af7b51b38e46ea6e65fa6bee12b8ee60ab066051", "6a4c6ca495e4cfc2446863b7ffb08130f4d3b21387cc35316dc126a25fd7fa22", "e7f3e8e3fa706106de4b8a7df8ecfdbd16f817b7c012875158b0da7d214bf351", "e2a4145703087748077402f73d964bd0984af252d95692771a643cc550b01c7c", "6e1f41e88655add1e0a340a75547b932e69bebc94b439fe7b853cb39c9db43e8", "fdefda89f8b9326dfd98a0cc859f745ccb0f6c18d18bf2316dab5852abba9e92", "57d81acc5339cba2f2a1cf523a215080118196cd76c5d6924e5944a0eb42488a", "20a838e776a591a65bd07f26286c893475492e0ea7c39ed96b048ffe76357337", "cc19e008b5922f7f5b12ffa399be43077573af60ada56e2b803e40f15963aeda", "4814114b703a036c1015695e0328407bfb61cd5cc88ee9973c1adb989988dc1c", "9f706ea476108bde6f7501242bd72272f44c248f67c45c5a151d08b4d946248f", "b02a9fa12049dd9d0a54842efe0def2e54d7686b2e99de00a310686a8470bc67", "622230d3ebf3f89046737d8710cb16fd1dec90fd38110ac430b124f262e5d9fd", "9e2f9cb860bd347b5a3a16cd77cdcb26ad8b58fd1de03f7dfab5e6f3850fd863", "c5fdffbb0ac1ce6794908a404dfbb0e0ca6e1eae7d554c39223139d346960423", "415bea854e9e745ad7c24985d58b5b1338d93e026e8ac229a94913a91c85f75b", "8f809a7bcd1145138addec3dff392faa01d2731d476bae6863b05a1b6f979525", "6292da0fa6e887cf50ae97d82d3acd490d6ab24a04d000592dda8d95c853954b", "acc523b4b8465e554070ca29406f43fbf2519afe0b8cc2a6ec06a8405febf62f", "b37610e336bcca8d5607d9e1b071dcaaca7791bf8a136cfc16bc6f484dc403a3", "23b72f9205a6f7625fc16897ea8b5994443c1d180614a53a45c9c7642b9bd41b", "0d640bf9fd846001bf1bfbc13a7240cd677872e019625c0a5b0526ea087d3911", "0e364e4afeb3e75d2780b06d2ea38060af3188a7912d10e7cabf96b5f1397e24", "ae70fd3f9f1ed7e10f7205b14ea0876e76e0c9bc6c80551e3b703a3b6dd2ae2a", "9e0814132945e32a1b53c43d1e789a325044388d126a6108b774cc67c379203c", "459fb5cb74b0c821d387dca614a62895016aad729f56159e736c5cbb222dff23", "f5ef715650aaf61a5f105ea29bbf853a5419ebc1a94010554cb570ec58500b09", "6f26052e17431eea653165b85bf098898707fec4c3cf8cb261c9d1ad2cd78819", "4af7493123099b8813308ba51aa76aacc3cbf779ce959bbe9fd92ecd9d729d5b", "981a0d05178a21e5375d9985a024e917bda5b28d3c394a110c7a7d10bc80e476", "889e772e0140b596e9c30bdd6ec2b7572a66d8d5f8ee1ba9333bd84180900133", "5f6cdb1672c5b8f7f2980cf52813124a618f28ea87e61dbdcf43a7d39f76d19b", "3ff6d41326c80e601bbb160cb93f40f6d65d5a4a1e0e5b7db21b9c94faab3423", "54578e1565c4f92e40bd34fffae94bfbcd4954518122d6103bf007c71ad714ab", "23a5af2971c614f95026b6b8b9220bc7600e4f65a4d4eff82489ced708578e22", "422fb987954aa360f2ec1a0fcfa89f0723430e8e1730a503419fc80ce84f8a4b", "a0ceac57e91b1f520615dc0b4ebcbf1863e2218918b7a6252235928d2ad301fe", "680bde7b1878400801d31a1132ce16557559db9b6e84380a8c24299ad9e3bef7", "b8d1bb6e50afda450cac4d5562c69661ae444ff3f879965a108641068dcffeac", "9e5ab74919ee5be499e2d736505cec1a0befbc85fc8e85c1f7972d1aa2e86a78", "8e4508a5a3e3b35a9089846b61b28ab6729fbd0ffbe868a0150e3545873aef63", "101f29c5c20a77c7df5ecad97d6c87b8daead7c2b99fd6d6165943f5d281fcb2", "dd354be05b40f3c41b27464d1cb11eecc998df39bd29a96ede5cae844ba183c6", "29b90b4d43e9ea7a519402964a2ca002800e85dc19f8db1f2070f6bf01a195a3", "27126f98e877f013ed52f6fe6ef86f335594dd97770d65f3deec56f89bc18ec3", "820171ee3695f94efbfaeeed429a155a1129375073aee0f6d0d9f6d099aa40ca", "a967ac64e930060a251b8aca338f8ea32c90dc9f1275d5cbd4059707bfa6cb7a", "fbec6a806890c76b6920e17da27da3a1f640ba548278fd5100da00147110cd21", "92ed8e485f0f9111fdd008154a02f5b7a933700f4d93f7fe2ace58ea7c52a8bc", "2ee26466d75ac651099096f6ac0e3f4609958fe207f84c6dde80e1a9b7b6c30f", "9ebb92925b486bafd180d57c47a9cafd1ba2c141f2cd32c9b2dbbc02d18260c3", "7cb04a5fba3ff88c64acc6f76181128308b99372cbf56ca140bf2e594a54252a", "900733b33c3b0e3a19d528ae961fc6c8dc00d2a1f00c29ad853d9e97b08d2aaa", "cbb7247b5ee45702a3f9a955d00b5d25252630ad827b9af7bf0879d4d48ba250", "1892843307428306a8c2124172068eb04c74e8434d8f7299223db6b8ea39cc7e", "571acf34f74d92b9b53614255c42dbade7aab40d904a07f30ea533a8f65e77fc", "eebd7377c95ee1f58aa8835a9ceca047190dba94cf229ad11435d25b74487907", "79c5c85069e5853898a7d08f8d58b2ef860c44415e5d279af0cffb4ea3338031", "8a40e27ddeccd5ba79c07538d892605bb916d1fb0c82c7c94990d3f6e80ffb75", "c56a6d178850df87e59da97fbd7ecca055aaa5ccb1ec629149ff569218a6bcbb", "b5734f2767e70ff3a20aa80b65a0fdc6a7e2e66ecb9151c00b5e9458ed0a999e", "b2257826aa9a10411bfe2943a80b9d16c184b20659c823d4ce3d8b25bd02e399", "16798e5e52b9f1ec913176d9b35e8368bf843b8fdf7be4c8b380d7c83e698192", "3a21179b33e64ea2eaed27078cc91f24613b5b52d02892a65494020f123bc039", "c0dd20e61442d6620a12b0df739466651baa6a54f23db8e228705ebbfcf281df", "d6c2b2e4c3d2c45b2ea0711eab0db509bac36b84f9f5d9097adcd2000c1dfba6", "7b48a7ec6f813e516214da3224e7585dd0a03d7c4812fabfa1789a88174c8d96", "bede16c321d733c7a6c06dab79c3c18aedd26a12c9f2c6624d39f46436eb2dd6", "2f882d20a288b220e7d753a989777d8ce4e242c2a347e65f359cda11c9fb9f89", "82591984e5f5418699ceede9baf9fcc0e2f862f9e121d3037e2d09809b2c6b88", "cab0fb01be3677a747d12e87f0fcc1d5ec9556338211a6640df0ccacea20e5be", "feb81e9342a3ffe5d493ce776716e40afb54b7f53ca4ab6b91338613ab1cddb5", "4921b78883121616917494d7d4d39e68e3d8990cda6ebe701d182708d8a03f14", "ec30752761333929b8b44e130a18910d0dee6f08898e8e42257a8940d9d54bba", "6c9c820afcd3f5293ff79f39a9ca1483344389b8d3a7cfab80847b6e68670e1f", "09d7f983dc07c560c2742e153556bd1bf07c37679f2485a0f5c7b2cde244fa57", "e7036322e770ac8b51ed6021d17783d7356d5791d3403d103a4256ebd01b1e1f", "2f4700c318925e38f4fc9cf6290f02ef2b03503155018adca7cd05011c041c6d", "22070faafbf716761018778a24537e8281c30d5b4642563cc030cb553965ef34", "48e41930a5a084e39b8d964a5b856e2eaa82a3c83d1b0c3498d8e88865d53e7e", "1ec7d02648603931f03233b1b9c4b7bfae42942e25552784a9d9c0991ee289ea", "17fb94af4ab91c4f5b9282a83b543ee735a9d1ddfc0309058b91413c31522c5f", "f8fcc59098620f62fcd90aecdbe68a168bbf6b2cf5d27b9b20a47e807d47b573", "160010b3d67df1d6e9899e3d71777bdcf8fe1a39b97259ab07fdeed507007b27", "dc8bd66b1a43f92405afb88274975eaa4cd2344ba7071173aeeef868271872ca", "9afe6e28dbeacfd189756262e4d949476eaf693327d547a71d8e5ac1879d4b97", "157b6a8f0c9c7267965b7236ddb79e79b6bfe25f3d336da153e2f32d66df3a5c", "79ca3f2cb087d87c089b6965c0e1891a6ded342b04d5368859e8d7cc6338424c", "8b99c9f9a0b3e5ab33ee4b3e689e03e92587891605c4b4196fd6d99217dd1670", "9ae537944d7309292f620d298994ffa49ede3a40739bc454e2ff6c12a1259400", "65a2aa48e0571a35346ad48a5bd2a86887260d7139b1d5aa64a40022628f5c09", "eba2db043b2dab3ab2ef2072c24893e0529260171fcee99390710a0ec94bc61e", "63c7e47b374bafe62e7cc70f17ad4fff645c03b993731d870f867a9f3fe0f3b7", "c2604ea2cbfd5f3e1f494fc276b37377fc10d21bfda4cfca56b9e31f6123894b", "6e2b5c5ab80672e41d1141bb8ac7f4fe1453fd865021b39c9a9c36fbb4c8f470", "eb8935c080f366dc19b42c3be75e4bf5ef4b0633d0331fa418a366e47c55a7b0", "e549554ee8e28fc5a9e3cb0ae8192316fdf41a70a1bddc30119f14b5d1b0ad9d", "5934b0bacd68352ccdf76193e7be637fd72170e538e9ef0198ae1990274b5896", "724f373a6838f4a92852170335f2b38cded00c4da23b8623768bca0cadee40d4", "96e17d983d4d369ed053bad436046da17f95a226ed1cc6190d57b3fdaa13da1e", "d26dc6c6407aec55e9287d2274c9682b210b0d89a77b880726562b746252725c", "1a601c4271fd91ad80393ee51a4adda0dbff7d978abcddca40a50962fcb7c1ea", "4835de0cbf08471c95ff9e6c9c368fd50bc7fc6e79efdab5af8139ce76bc1950", "7dc482e642ac9fd162239b492dfa1ddb00d95813573ed026881d4cb1a3a98f8b", "a3f5d63cf7cdacf55513db8008dfdef378cceb11a4807e34ee7c3bc53d44a91e", "a6802c5ebfa6cb2727949ef054128e771dcd4da9bdf06761fba91ec56f0894af", "05f6117fe894080f984806c43b34899c04db700b6979a81be052b1b90e770aff", "10922d534ea32b3b3736cd59dd19c545aee46ef328da5c32b7b07fe268d7535a", "1e86e504c12173446dd6781d03797e8cc05d8ab970db6fb7709ddd27d1f4a766", "c6df5b8104567cc17e5213cf1e67b57a253987a846d99ca818ec8fe6a3fac2a6", "7b6527a578f045e5df84bac14a1d2ce1086a5355d9d8fe061ccc2dfc5af0d0f8", "a480528bc86a6068f01cc9fae089cff72c5a5c1dfed1bcc1304f7bfd95b7bf04", "7b71ac64aa39206f1d1097da029e4928407385553027d9ca4a4194e090a59083", "f520cab06859147e97e26387f938add810b44c13f6b139973bf292a395b40974", "ecfdec3fcca0e9cf6f3de0dab9beaf003518bb87700a6d0b5d3ba14ed673c261", "967d5aa74b11a941e5de93e28b418293c5905232004fc26a8f5d38ba44557bc3", "b645c9f19937f96451f99dacbfeb074624ab0d0a1070d649f83ab9747f68bb67", "79964a9328e0ee7dba092366fc6e258079f74a7a0c01e1316b3a6387b7eb545f", "2537172af16696bea33294daf4a8ee91544ce2e258cf2684220f9c983022ba9a", "bc26e8e26595ce43d2313daf1f5a4141606bb564a1fc84e9adc0a9354bdda005", "15665d625414c455697c1dd416fd854f7131d9bc0bda890776a164d7f22c8423", "fd544bc42ca197fa03a5406e1772748ab8985ecc0336abc41ce3478538fe534f", "b6303d2b7f3fad685c308b23d9bd98e446cc430261ef5f4583facbb76cccf427", "5652e3e9878fccf4a9e8e291d9daeecd0dd008fe55a8704f4a138eceaabc9d70", "e807ed4e3ece119e2851cbf01c0da81361bf7abe535001eaa7343ff17f20f357", "b663373d33873c53515707d33789e74b5a2139d9a023a040df4a1c579851cbb2", "96a01ae5607ad0208368f5483cc80dbd448408c8fe818742787b8dc8e25a4559", "df5154ac7ada965520571c0197460cc5965d072f14b658b1226cfb7a1f6f8eec", "9c856847cc70749d69a3bdd6320b1ba9b5ac9cdd99093c7051bbbfd024ed25d9", "b37da3fc82972664b61ff8bc2fc4f025855c7390e6635de54fb22994a4b44386", "0ef8dbea23df83a1cc4d7330e616d15b18cc7fed59da839aeee4ebb0d6fcdbe2", "69ea585f7212fab098f45bf07388b2ed867f27735a17f13caf1f1cccb9cd8879", "6112e2bee6c849969efcac7283f76df5343d4fa1e6589a50077ca6da72fdbb30", "1316947d54d2bddbb0367bccd15a363381f34ed57c139027564af463bed706fc", "6e7e3f85e1b3ada71154c01a414858bc96fd133f8722703faafdb0008942136b", "ea55866112e07bfcd730aa17e7b569d538c11d9a70792c54214abbebd8880f5a", "a1e1e38d7583c7237e6353adac4cc272a279006dd320abdd916e8f1a9fcd69e7", "549c30a77ec93617b453b01e1fc257906b2a3d61ba60154dfda474535e374bef", "df159d9e71113eb2f9fbf54a37d14c9c7e574c04a18852d63df41d955776fbd6", "7815939930de8e004dc7250adc631bbf8be4090b1d313efe88206f3c31d4ce38", "28c8ef652ec168c462b26ddc599ad4a73040ad0249f13646a259716759eaf14c", "1b96bf8c1f2843bf361898670a3e5546ea2d95b86394f8b53cf9ca6594a0f7d6", "1ef2a39ec62e0cd736737a2dd5324d171bd2544e20f44dca96c8dbcd789ec2d8", "020112a5ee313ea66073131e8b97fc5f283294b9e85e0f8b3fa407eb6a3b48f9", "cd83e9088edbb2b2d256a942a819af9110bdf19790f1585ca69ac3b29b4e3e3e", "763a2b40f518d2d1bd65a495d2c82c81791efea66f5c3116f200fbddda4b4450", "e7114c881b791e11b0ae51b5e6907c1ba81c4ef62b58eb97f47e659caefdc4e3", "7e4ef6da4e47e2ea785332b6f65bfe9db469d5dcf188afb00e29d4dc5f8232e5", "ae678526e47798a26af114dc9c389c91000a2fb3323c1b3ad0a727f6ca37d0d4", "89284d8212dca1d16ceaa4373d7c418f1e09a4c8a672b1e18a337abe198199d8", "0a7d63bda7b2a64f4d28ed274cd1e76d551d0956039fd606be3b9b7193cba194", "008f66b67696eb7851baa14608430ee53ce45bb02f822b576dcfd54323385230", "69729a7e639a1070ed67cfaf0dc90ad4ca484fde1c7756f1a7e852393f1b46aa", "a813b3f10f7f3d0b7e31ea3678bfea8ba43febe89fca6c525acc029e54392e57", "c106107474e570d2bdcdd3b2d0b14f6bf47843d4686730d62b055ddb4b8124fc", "afcf494481fc45127396141dce449fdbfe50de8f06d2eebaa727b28e8ff750ae", "566654d882d0d9a7558a1a5080ce929bda00e0979c705d1d967d5c154efaf102", "7b23efd3d3bc908b2887f1a0c4f65a9150ec73c205b08d25af0aa96da480d388", "952c81d6ed02b8381f0f2bd1c4fe352008dfca68a3f8ec42deb10c7a6eb621e0", "e211910a1e7e5d879af21c2d5954fc3697405407c64acf69da913fe91ad0170b", "0432ee770cabdaa9339e83866f95dd92eaca6b881237a7609852b9b52614281f", "52f226b488e352f4d353728a2623b3e858932f64d6bdfce3025feeec9e79523b", "453456fa3db828101dddd4335e70153eebdd59c9b54df5318b592fba189ace26", "87cefc11d4cfd5c77c08efb98d3cb40af0edb47222c4b5754515a28d08d6d204", "42ef3931ddaf2fa32fe2e669afa4af6a24175738182ba19552ec5430b6822599", "5dff44809da14f86bebabbbcca9f10d8ff75303a836e95b2afc15c60d8177fdf", "bbc2c567a12f916e68860823fb7e2e8125c9922063e23a69e6bc1936149d0bab", "97ee032aa254044ec7c98410e1a5fc9446a8b8d5ecf0dc45bd184edcb82f0564", "ed98715aefa1518055bf2637414949b0c1cab4c01eda45ae4c10e56dd4abacfd", "cbe3ae46454e65e9c5273a3302610f87ca5d702f3473990782c78fcb048b6aca", "870293a2d30a6cb5cf2a70c6e6baba3d4444b9a64b6604508d8032bad6bd79b9", "66146986ce8d1d1932ffc770b97abc4a3202e57b1eceae344494ed371771f832", "2eb7f43f780a42af2cf54454fa131a27ee8a464066dffffd00106e0daa1f7af8", "c1097816f6ec242e29741d23510dfb8d9cf8956fec0a194c46d5edccc35d3f1e", "ae3949b18b20c690382ea58625f10a6384352bad394aa75d7cc190d921f55c9f", "5c00c1fabac1da1310d438386b60cac4f08db41c2def80ac0625913a0ad92a30", "eb393f05d3a8aff3a6a3017d56ab697e89984103d3f7274935cac221f24838d1", "bdbdb6f8b1b698d230ee13ed223f09f0a88b4d3cda7695ec9d9ad95d61d167d4", "1c3eb42d4d46638cd657ffde1a1c172eb2efac0b2ae62c0bbb55249585524d90", "836e085a3ab007bb999814a0bdf34eb8a5a4d02e11a9307b2329ba86c0418a6f", "34e871ca681a00494c3c50d3f57be09b8ba8729d96a954eac3319877ad663519", "1f72c433c4aaebb2624e77f129be2779341a7c98148edc1125fdcd0ac6555ad9", "7c7d5b83f8175747cc2ce9b2b64b94396eb96518c4595df46855f5fff5c84529", "1e6900e6655bbadbb74b7b585ab0eda7724ef411bae1a06daf79c2910340217d", "9af470e4a590dbc6a6147fbb61943760f183b231f731a809e58d746693fa43e9", "190d4d5c0656a4a727cad30d41899ae01b2409428b4e34656a9963d1e40c00a6", "35e4fb4ea55005cc02a5e912686abc027ed84f2f14bb4f4689c3f3de190ae91e", "01cae7a273cc64264e736ea2d374d0a7e7c26ff150aaa08bb6e0465e3b65cff0", "04c8e22b489d2f9f7ac31bc5ee89a4f2e5f183c2c9e9485c6c0814e5b4eeca7c", "40b03405246e59a596514df3492886759749473ce178abd93b77c2c1c0373971", "fb2e82759785f8c13e26f2e523b7f4e40fe960a7a142d5d3f50a2f5fe741784a", "0681dbb115ec84e58b7b817feeefbf422071d06cef4930e4b6f9950544301078", "48a420996af44f167d01327d63803664adfd6ed57daf41068a7358e70a7777b3", "0c54814ebc17c445d515b2ccc21691eba9d31a10d62e0255d57db835c1b44c97", "e00d12432e358e7a2aa3c052f78d4f224f7598467e97b64d06e4a5b1bd273f1f", "2876dbefaed3eb9a1de498d79263833076916544e1775ac51b3a11f6977a7c69", "42be88404bed113bc2eaf3fcbd93715d80d7d346b5720dd1c0c0b30637ab17a2", "edf9945362fd9b39ee05e93676987ad26c7a6da0d0e17cbdd75f8465a624bdb0", "ffa05548bf6fc21f82ce17781dbb87df92527ab81ab52e6f461475fcba736e68", "d1bf2b4c6a5cf269c7d0cba996bb9798b614e8efebb3ea12446fd466058fcc09", "8f2a4cf9b53d370176083ff373d46062fb97a6c9333b146fd787869ab8d6abde", "e16c36e9d15b59c62bcc2212f09742d8102900eed820ff96200879137aad8ac5", "a5a7767419cc4f397a11e01b20045722958e64d5d3eda2651dfbcb24a4fb18d9", "5caba4d2ae24868892cc0ccb899486b64d3d4a6f8fe1a245c8f62927d91cc0fd", "fad498ce74ce3c73e7852b01fcb61d863535c1d8ab69ae89469f925d0c26a0eb", "9e9e25dcc69149e09876701bb8f2bbc8946d71c0ba9e24c658a688a2a4d3dbc8", "a5d5efbc8025499ea6bd2ad6c52edeb59434a7b7ad995a5dd80ab0de004de1da", "2fb72d0e622894dd26211a59ea0270ee8c9386d385e7ec65da081bff2360b1f1", "da4936d85ccc08e88ac5273b3f21542bb27835a6b6bf4e534b6c79eeac3e38d0", "cc969e508db439d1a8b69d8ec69af762ff1cd06a30ae13ec01c37f3b61f8e2d6", "17ba4288265815b78782952c9ff641946d6150c8bfa17f36a7835aca7b3d5d4e", "f1b730e3491840a3936049971e5119b14e706919e6b2a1543c3a683b4184ceab", "46ce5b7c37201e6359c7d525084163a7a0306e66e2addd47c4c4099bfe57fbed", "00dab3d9a23915e3e13441a467cb1c97ae9088a13aae2296df214d83c3e5cc53", "34589db1a51eb4592697b4d7bc50b8465dad458c050916a9794ca3f725eb4c77", "f1743b9ad5b9ad469932845812cada7a55130e24b025aaadd42a0daea6bb7155", "95a10a099d55fe29583f656ec2a66692e5bb8886efdf1e33141c0b037620db9f", "1546794e6343b777a49df77cfa1576a86320bbc7f144e6ced1b6bb60fd36de46", "4e0a99a8df434944203bcdae674e1e545c9cae9927335513a70cc4a5195dd687", "64a03c0c8148cd6f841b65d3cf72624d2281aa4466062954cfe2776e69150a8f", "e0372632c8e06dea462504aefc8dcfcc250ceb942ce01ad98c67975f6a145534", "6ffbdf9086bcae4d4a2bc8e821540b3f8625658a6252a1109fe09c2503d47fb7", "49a7d989270504faede5961a57f0304d6ed14baf1222191fe544666b769311a6", "a879532758eb9d9d095059b7b081c2fd3414aaa2db81d56753cd49f8d8930770", "41c118d0257fc850fee4867a90164b3899f39a6fdf03c6012a6b51c3fd3fb977", "225db366a51a14e3a0714f59636f8246d393fdeece045b678fea92fff987df13", "2726abda50a878229658ed00b1b7ee1374163f05c96e6b7a7a826c809765d476", "4003749584c64170fdccc8488c4137f241f135c575d2abcf1d715ecef637de7f", "358fc55a706ce319fcef1ddf30b79536120114635f40c64bcf87ed2c453c9d66", "cc4b72987421932c555f45a8898f6bb283b8ff756a89bf3653f4b0acfe97ab0b", "319a36ed64ae03161bd931fe3e5c71b6e02da4b0efed8a3c28d2a06d5224dcf3", "702a4d4a44d28dffb236c2414ada642dfedccd1ae83424cdc773be1568a30146", "763b55c07af8b882d4a65d853962d124bbf878cdfa7efd61fda946bbea552834", "02425aefc5e890aff70f3ce69bd16a711044c5d1f39f28c9ea0daaaa1de1fa91", "ef559074e8d777c824f90020c9f24204bb4b0af2f58ab6f93e1c2d10a53eef96", "ea3c54740c042999709bdb10d4ae1f201772204211835d8174b8a29d7090f5a6", "c748795dc5e84c42557f2f489af7b5a061c4ef751eac20d6b7a24b5863d4d890", "a9853506d4c34a5230f977bb6ea1626526a07be227ba369618463d86984e0861", "40cfb196e6b546678d94d063d5be1e4407643705bbc6f27c4c8da3054b7f1a0f", "2598cea7d553dd21a764362f3a12a22ec6e17b37d97878638f59fa81584c1481", "04ab8cd72ac4cb01c1fb40c4411d66fe325995499138e4bfe0b088714e53a393", "86ce207c7af217d3e8125aa8a13bd35293d6392cb0d2886e11e6a2363706995b", "45bbb650b765c7c2a8cef0d324e353006a425f0e057c8381e31b3b6947b3966e", "22d193d1a04af62d7e7a08085727bfaa90f481a277fd108d55064c0dc08a5e15", "0f2beb844a17eba9597b3cd87e8b41b7448b30c80d65b9b922db22cc87ff698d", "d8db63bbb57dd354c7dee5e7b8a7621098490c8db2cd01fd0bb3cdc696871a4b", "057ea9e806ca0e41d5060c216f8523b1108c07b52b7a46e1528c62342f5fcdcc", "41448ed1ec5639ab7027d42562db338397c634bd9e6d42138ad4aad416d8644f", "8b5809b187cd95a366bb5ff34a95719bc408a09459ada673fa287cd4afc05f63", "c1bb5fbaf1d4117a62ee00b23fe421bbebaa50b05da2efa3d18af5b6a551ae30", "62f36d3ff5f15007a4ade83ba190cc798fd3f570eebfef69d58e86bbc8525ea9", "1512dd409300c2ce3debeed89080994ff5b7b8a43cab690aa699df7ff7a6143b", "d6012be9c7ad45c9bcf78ea2f374d4fef41b28bb8b5cb110b5fc380d98b6ec44", "28f8e9f5d01b4a440981748bedd43842db93f4cc8fddaa1b3d256e1143027c19", "ddaa93eddab1e86bbfcf483d00e245cb7d2a9acae5b3fb2bd8b3365ae8b026c8", "d1026aa25a17102bead9bc56f56a91f5dcb7d7f729278c81556c4d6f0ce1b704", "4323997eb33e10cf4f29b41fd4b9dc5988ddd6db40249a6a88b207f9ca5107a1", "886ff55ca709a63e628baba6951ce8a726086883d8d192153ea95c381a74251b", "fcd9b518c260965b8c19897f69e85184f8edc38608ad5f874f214727fe9ab80e", "ec9d8ee1e5e5de0dd0f360663c58838ccb705cba0abd3630c293c13505972778", "9885efad3ae5eeebabe1a03942ed9a750a85403ccdee5c2fa055e6731efe32eb", "84236e45b1b200a2534580243e0e11ca837c142810fd56c2c6b053aed314aa3d", "c84654184273901ef960c9757156aa95431ab754cbefbc619b0211c2d68c6d67", "329ded0e0283c2dbef8ad689f3883fcecb119866eaae3ada079346eb3fd3beb4", "92b6a1efb2406c05bf3a05a63519cdd4a62389dded295df927e93d158bd7b2f7", "98aecfcaf1a18c074da906355be6b11016564e4e98958e4e742cddaf39c7733f", "411e3b3989b3f7fb2d48ff63ed272208d8b32c5db9327b06c8d5b8ba70620803", "0484a369a369f4c1a1737c32956fc913d6e97c7b1b0c70beab3589a89314f165", "89700ea4175eb4dfff7d7b696f9af916a810a7425ea9b58c490ee2c290f00572", "77f5a41ab91af2b22039321b680a054565a659303c32b0559f51fcc0fa21dd2d", "dba2d124152139f7f15ab7af3327607ef7cce68c5e13da09bda516c4fe2ed120", "4b7c310c91a6f6811edd87e9717b1fdfef393a97c29aef5e26a14f49fea9d0da", "21ec0da44c0451df29927d3ea4cbb67e5e1bc0b44339187a41c208451f181082", "2804303cb1bfa97d9726d322fb09e0b23c1a612ad583fa1a4fa27358622bc01b", "39cb4f16e0e9343a1fbb8af9144d40ca98f5bd438eefe1bebc68b811bedf1b69", "b38b4f8672c28210db2617db5c524057d922343a25523e3516c4a399c5c8d48a", "f42f02e58570ce19a3feda6d05c22361e791b075ca6134cd0e2cdb62c82918e5", "2f5284705952ac778756d4e642b78057abaf5bb8deabf28ea63c010f38f87dfb", "f3851639cc67d77cc98957e146ef0de110013dc7cd1835591a2541337dc88f41", "30fbd9fe7b55edb40d69adf6835e3aac12586adfb6891869b39824a3d2c92e6d", "ffb94cfabc5c807392d90af0f3a0e7b0ce171d2e98ad8956e82c77bbb2b9d520", "d3e1deeb943e58e357e33c6e35a01f8bb2c5af9291d64d00c5f52b406cd90b92", "58b29f2ad8d1ee496baf81d90c17fe45a3ccd4838d2da94cda62639791325b4d", "acc485d7bbd9bf1c29b085ef758e76354e5bb2244b93f8df869e427540a5214a", "f78f965c5cf7ade223684c8ae5bd1f39bd21ae2160b043aa18f0a1464c29e097", "00436da668c4d5bd9ef3ef90982fd45915c838da175541fbe223ec2259c1a372", "e565a689dafce6cd08966737971b2fcccd75bb74accc443ced45ea84af0345f1", "759d61451af3624eb159e58f3b59ee03471dd06642593f7cc9f05b066ffc54e6", "5d45d5a721cb13bc65c7cf34ce1cd6ed64c81995fd2396d5caabc60c281ae552", "cb071986a0348365a4eead5842948b531e0fba109c2eba1d7bc28bc50faaca8b", "c80b86c169a56b304f1b5f90e9a265727ce4da4faff01d3421daab18645eb502", "2a16e1ef7696d314c8f62e0fa7bbefffd591763fcbabc6ffda5a77ab960b1b8d", "0be1c83577aa82b6950a1264547a4cceb34b38be222bf19762299d0ea0ab1458", "4486aa4769fa16914c2b37ca4880062606d1841f3d8590758a1b62549942ed3d", "3d06d625006b855c1f937b9a9d7e99c08e2afefb4e5aafd33c0c3832b0aa1c20", "adb38592e29ab465358f76cab3160924c1eae70e48bcfa263e17a194be53f42f", "1ec1a75a20a4c5abe38400f82617cbf4c4e8e91192fd821f19b638e2753a0238", "5560ffca6797d0c66ed5ae64e23a409af4ac56854a9d66b04c60db180ae1b164", "01fb986b2c3fd0f6e4c4840939741b7e0ce8458b43b25735a5eab150db3bcaf7", "5915151f15e5c25a0814273cc06c22e03441efab6dd249357bdec2273f68a2ad", "c65dda38ba4d5aca8d9d67b3f6c3abe40351c82e549720b4efcc05f1bee2886f", "fa3bbedafdf5a7509308df4546192db6e0755f00a3f358e5129af028862c1c56", "2625ccfd3046179a22281a4e3c66a4c731a39abf110dd30f5481afb9643c335c", "06c7684d8ffd642e1d2f3953a5dc56ef7197bf0614dcd4ab47debda80642ec03", "76a9a49ef0e4d0368ec13ee56101352c86466d92d04909910891baeb11b4b03d", "d918d6c1475651a4570c1aad7daa8a5f1e53b912150d825e407c35391ce865ff", "00f5dafe0e2df9ec6984d3f35c2a9d2489ba61678fee0a334624c66b53d889f9", "87cf09ec8c7aa2a952a60561925a59d019454a4ecc8488641acc16703b4d38f6", "54a8b50c573bd45e873f85910d88772ba74be2f73f822bf46645dec282992191", "59ab4c4dd15b0b8304d8e48eb58c75576060e95224f3a28ee951c8a3883441ba", "cd556904f93c87931415771b8287bd4a1958fe457943d64705e2cba743553de4", "fff71944bad15358fd4ece231b10edf23305d966877a817fa94eafaeff1e71ba", "dc605880dfb75bfc7029218f9a082793caad8e775ce20f76bec49558951ccce8", "d9b75c4227026c5e6c861850091803c0a81d16bdc2e034122690fa7645d1be83", "03de2e0f37c78ebc2a8fcdaf4321bc93b9696ab7493743a0929ad01017431678", "86160269dd750bfb4e1b41fb574f0f2dc38bcff1c6ac64fdeef32b3bbeaf6926", "e4ee097a22998f46ff1db84d850caa6d4ea648adb4af54f632ad9da8a7d45888", "d27d38d717d1e4fb7bc983a8b0a51160968d154bf9b9cc00743cb99f32eb38af", "a54a851725ee14abefd82aca61620dc63343291a2a13d403ce19fd8be521aefc", "b895cb52c7700a0ec4a6d229070e73251f637f8569bf1d61063f5b92aeb38618", "cd2f63c7d030e9315b3523ca4901484125ba319f203ae978bd2dabf783f905fb", "cb17badb4cef4581f6ce694a40ccb922f2921d33c389cdf1d15ded6f891f106c", "da040a8cf007cd344b07d1be0fbdaf63ec983b36263b0a2bf987c5c2dd9339a9", "e8059c9fc4eb9d9c1c0a1a138f5c85afd7e606c293dfdad6dd730d5c8a1463d5", "8e98c93c95674ae13be5a09e7621947c70ea66dd9920d65f17dfb7108ee7b3b2", "239265d1a7fad1cf697541a1debf30e8cad8e6617cbbe65c2f3620ef40153b86", "9021dbf6baaba253054fa93a8d85bec5eb6eb0109fe589fd0aee2a74345311a8", "2ee4264f24c51856eddb71ede34b81f2fb55f6d96ce93b3536c36650fce35fa9", "d8c251574ee1a746c27d5e4e6bb897673eddfbeb201933765bc0f4ac7598e6f6", "02e613fece22b18c90dbed0aa34581b50beefa0b83e4bc42d189f52de2158a66", "e0efd946d791af3a23d09695d01eec082d09652b4326eb6a055e4ca0dd4e544e", "b24ebb71d825fccb2ec7c0c6184cb2801053c7f1d84688d1e88ba7248b7eabb5", "3b53ae86e9ab44f8339f7c2eb8eb0197bcd341deab3f00b77d8d34bb5f4588df", "c36d88c750be3d72f0ffcc11dce3823a2e26aba33b0cbc074a89c5b7c8a5386c", "52b3fcde3ef21cff2c57226064f811d65dc70cdd05875eefb9cc1194448f3240", "7b19d4a9503791fd0a30c757197b8dc6aef2911d0f3b80374ae3359cdadce1d9", "61ed2ba76c77fe2a3c3a1d9937ffaeaf34568e77a8c1157ab4cbe6cbfeaecf7b", "073123147601feef4c71b14367eb82013597fe95b705c5bdcbc8898537c85124", "ad9e55b3d0c21a2dc2c09c97a17aefe15d489e38cf23700f24faf79801324637", "f4bd5a00317e1fda0220126154eb058afa9b6e2ab258969ca537934b8b7ba896", "8871b9ec71a552276774d03d59cfc1ffeaec5ed0934e640832d4085ffc721300", "04c101c79df192b6402741e5d8cc8d2627251b9f28096bc6870a00c1eea60355", "e4ebad20655aefcca4c647d91742db15232aa18f5788f87ae2ce1932724877d5", "870ecf116a6caa312bfa92b513a999a44546001ad75d00cd13b00c2f5ca86a93", "0a213dd4451b1a2fb42086008eb969c7c8dcfa7cd9f48f1d998101f21dea21a2", "07a9988bb0347ea7e4e8842eb990e553b5e4391a7d281e68506558c8a5ec78f3", "fce531ae08996f10e5762e4dc342df97b9d173d5228ffd027388b52cf190cb74", "68a6e18a058a991b8d2c990423c58d8d4a2bffe51a8d0e7361a28f7621d9ae8c", "d8fe366f3c1f464450012f3d5348bae71feabe04b1698b75970803419d9baac0", "b5601b883abe4a9bf9e49fcfbb409fd670b184d4a6c5ea0d0d9dda4fc243bbc4", "83970ae5b80942be5677a29da69ddaef2d9680c41ad835df19e973bd707c4014", "8778b4911681f7719ea44a735182db4d1e33b0e188194a14772150e4ab8a5a3a", "9a81e4935c916644e57b985e10d1650ff351e638768e361243fd1342eef1065e", "7ea840a1589cf45d6a0654ceb162d765f07e34384634bc6dcebbbf69d599b8c9", "f791afdf3489537e99d9903e9f880ef9d8d418a7914e50f9cab41748386f3fb8", "ce6816f5210b166fb848943f152d359b90c930edf7f45545adb47a8aa7bac80b", "758b24284619c4ae76d08c17e21e6410acbfd045cede2389b5e7babf0a171e9e", "a0e494c1879622670c5dda1b0c8ece4dac78fb52911ce55098247c5f327f4d1b", "82448af6f4623daad4aebf320d203aefc91e93f874a0e722b9eb8c51c632516e", "a972f89c7eb9ea0e9314fa1e49c1e9615fe9f0c05c06137d5d9332d366d61757", "f19928ff1459bbf5c70703740707c2400db364864b8911ad568b33558171969f", "be736f57a173166f9237cbfea61ddef8a113a4b9deee9c114361fd50dc8f3f2e", "51d438df895b3e10bfd5cbac63be514e896e91265f69308ead4d94f9b6e17215", "5424284b07bfdf16654163a4150fb06df4c6cd6c61609a10941ef91cb5efc640", "aee03fe80503b08aecc2606b1392ae907a50d3a1cd3580df01faf19296b18364", "09396424695c4d63e92ce7ac6c8029da92e52310af80449007a9905c6ab0f98b", "3fcb75cb25445e688ea9043c42bb770766c732b038f5ee22af4d2e36878bb079", "9bc635cc6918b695a4449cec3cf1f583c6fd93fb267df794412e47893c02d7bc", "3a565d5c51fabfbce974acc81c5b6284e8319997d780243c0ffefdb96f3e4285", "5e489186eb390e811f7c165c43cf8e15e3197b6a9c54fd8a9a93f25b3a7167f3", "fea6d36b289e35760ea8cbb696c14d241d25b1d6a4eb06f7f1c392e430495aa8", "29a7b6c141a2bf281f8b2e393f9d1f94511047088d6af1b4e53544b5376d6a8c", "b0b57cfe94630f3df43cacd5ab6057d33b327ffab322d85612594a7123989c81", "b27fe5706f6f38f4f6a9a3b775afc3952ba9a7b367a3ecbf4c1635ef71fd0750", "16375c24c3ffe4fe7bbd94aa9340b4b425e0fc1ff9fa2ec590c11cfe7a17d3a1", "2f6d842c2dd16af2e2e514f5b95c40430eec657e559d8cca8fad28ce201191f3", "393d48cb42aa8ec7fb2541bca7e02bca3f232a3803a891bf8dff7eda5fd36c27", "2cf614fe35dde3f75b2acdc6d6b42b9c1db6db81b4104786e031cd19a355e472", "c36c371f5be1c1adc768a6f0f6c1489c7155021ffa2a5475cf7d09f1dbff299e", "daef1345f843352a15b27cf6c03be44f8c10af5d16d9623ca4b895839874deaf", "44b01d4ddb5e519a580b6dec7a182d1c949b1dc3d43b3e1b5f55ea03bb8dc505", "9c85ceca2674365570608c506b94ce5ed7f9beaf26a93307a695fc0ce5103432", "7632a23a2f77a08197b2d334f734ffdf61853bae0e2b25ac4b427b35bc388443", "835934de960c549cf83ae09e5d73193dd020584f1c6f53e2d0e020ef04c7a78b", "b89541f8dd84329b3327a8e9296816e25e018cf183fd66819e8f950023f85af5", "95b9a065e7e9cc4698f7ae81bb8e8f8b6e3878dc1395256d77a45ad826eb0a83", "8aa98a90c9a8882b4512c794f97e26627cb0fa0ff2fc3ea4284e9cb8ce68dbf1", "a07615d6c82dcc04c87eb97860b7cf7b0c13f2272f81d266010c5cc3ca7f1e31", "49ebc07180998bdbbe0afbe82767337e926755266581f7ae82ef7c10cae95ca7", "14ae072054ebcf1e91b1f8183b593508074df6b3682788ba935eddbb6f612898", "b4655b8e2d52a70c1c395388fc9b1930f72ead32d256f2abc3d287673242e4bf", "2ba48d4c5c95958094ded31883feae62e80c716029c43be999e29fe0eb8d25f3", "f26a580e7c21bdbea767d2c91827d8762a5dc404353e25b7926edd4775b527f2", "3a20932ee26c666812bbbfe013f0c3692a6f48cf4fa26065ddb7a31e8000990e", "3ae4cc09eb551660a6ae91b7c219ff04c6f16425578a2d3332146950d1982603", "5186839714c6ed1e86b025f7d90e83804110d01069eaf1acd3a7ab2c1e128ebe", "c6d71497b017a5b12433b8545c2d85558deda2b34479e3f2fb34472cde27d6d3", "2bbfdace5622ef12ca6cfbef1d873183b79fb0d7d3867c2deeb727f7d0da86fd", "c084bdf41649c2101dfc2648b166435dded118474fc672a144d4e73e8ebc9ca7", "9cc6dab907f0907338869d345ea934b9e707dec1c0052e0bb36a72946bc7a072", "cebe2bfa176899e1f803879eca0bcdb9df18a63750c5d28b4201ccf65670edea", "e21428e4c355f00792c22684898df30f87b1cc80d5b5cc665200368df484f964", "74db6d9985a18822ed9b1c99c091d460ed9cdb8ed7651d53dcaa0e99b6e725ee", "539a6a240b3263277a9eecb4572ce6f62b472016f7b93b1a58143d20b3e69317", "9cd132a16fdb7099964d77cd1d4155efad95cf769ac7f0d443e3f32a340601a3", "28401100c8fca938b9e78b2d49cad54caea23b5ec365afd9da8039fbbb146bb9", "08cdfcd8eb2e58787cc3a0d0a83e40d849ef0e74cfe043cb18e511b9378c28f6", "c6b42bb6a7207b13584bef82be37e3c511203ae5c3af62de7a41158c1361df72", "8b8ddf1857e2b8eb9806f72ea0fe17a1bec721f2b48724ac6a9073731cae1591", "7deccb09792afd212a4dbc08ddf771e4d30296960a3416e5432abfc4ec88a0d8", "bbf25c0697d1d047971ec396d81d8f683019fb9253c229a33ed11656823b8980", "db54a3c8c4951b4a7f5800e0b45dc3b3fd287a107e98bb4247015be021edc31d", "1254ed80fd0d6d8bfc9c22bce112e2134fdf5027311e0e6b84c3f5eaea2b2d22", "336b77f753560cee2e50910eba73690f37a7a07c0d558839a097c154082ecb7d", "ad1e5d9e6046fe6fb5a5d3fe1f1d7f91408c8a435dfa5cb4869db14a5f66b4cb", "e318ca1cd07342ed8eaa679ef981144c1a7a689051037d4e67490c7f3062a9f7", "43591cbf26f7263521b543f87af5a09e272da311a9ad931ba1eb8fda2281fc70", "7ab8cd815f82869d1bbbc46af038e4df95a6d3f890d00535794025fc799ee5ec", "911ffd9c9c7500e3f832fa9f96772b00c1d7652c3de4bde98ff10e67099e1cd2", "91de0b87049164d7d74626338aa519a27f10392d8b85a756ce5db7599dcca3a9", "befb94b7e975fe0d8615a25f432f8a354d5811fe7aef0b1d78e2fc7664de0273", "8163db47711e21a5c7b65bd7f1d0658f491cae3a51a7a9a88cca3251b4c73f12", "747610609e0d71e5aa3c877aa930a578c75cd04c66611340ce4219d6822e1a26", "00df5e212688a37915748ca85a7376af6fbf9a94b6e0155be3711f53786052b8", "b190d5f3cdd2e12f0905d6f39ccfb7b192e60951ee2ccdd1103d3d13f04f50ea", "d043a91a1aef62e1cfad6e310c1e8550a6f5c992038d66d8632ead92136127e4", "3954e3477b3e8dce376956e6e15a799567b51065afb316d13f9544b05608bb9f", "1fda73c4480f586f3ab5f732700c68404778b86e51a67a566b343341cc57b7aa", "ba0657ec74e88cae219ace6c2e25e0d4efdd5fdd1fa04ccdbbf9b444f960b3ab", "076029100500c28cfe5721d967d0d27d26f8078ad06c5b17c4f761cb81a53f97", "7b9a002414852308d933e5405be4b3ca6958646f5ac0adbb68283124cb399f0b", "51c4da150d08192c5aa0e7e8a1a1d0c093ea80909ec5ecc84d9ca437301055f2", "2345a45a305aa88bd63bb6067a08c6df88f99232d4450d74ffc732020a1a74eb", "ac47d4293cb34c59bd99387f9d97d0ead8494db49ed2e2f5f9f8adce6689f8cf", "cd426dae985afdb99a808793bfd85baf666e6c2d579ee6cbf00a10749f1c849b", "83f55f4857310a8541ad12b8f9a4210b42c0c5022e0f8cbabf3310b7403fea3b", "200863f59b29d296ad0d164f40cbd9668374e3207256ec3a654dad6b12b628f1", "347c2b8704722e9639e53ec349c017c90259386e057e46e04d8362116aabf575", "dec9d46b5bda925070b56bcc58d762b40947721372533426bfddde1da9de39ce", "79af9f332203ece6ede4b8a65bcaeb3e1af2ddf517f47eb686b9b76e4d8f84a9", "94a1d4d18b6f1e5c2a51a9dff3218925854fe4cf9414b08d70ce739d0d4ff88c", "aa049fcc5854893497cc65a2ecaab4180f01ddc1769b390d3ba74afc6d697240", "fbe653b2d75f86895d6a541f44d9695ab683ce61496cc488bd2518b5765cec60", "0af9cc2e568a878d1aa7c53a93891d501c59e96e190041bd6fdc38069a4745ae", "d7624891d32ac9cf40e15a0690d152a46fd9aa4aef11d5fc9383318bd4736624", "bf37ae7e7931fa79e3d32d310cd3ccdc6e5bee95c20f4b4672f0ddf9cfc5562f", "efe33e23cf3ace86d4b47a1ffa179a97b96e11ba6248d5a3448fd55262e3923e", "a27bf444d61cb6fd125567efcacebb9af4dd06e427efc0dba4b9252a7d0f8bf9", "154b096a4638f4163b8b3bc8d93d783df659774884d891b153663b9daaab7868", "4a3f3e269356172c2be2378740686d2008043a9b3b644960d29962318c7a06c5", "bfd3b184b430bfda902e0c499b12a7e2078252812e4ad82f1d22e2e4f3d42ae8", "601b666b181b18e6312b19cf720bb2fca342663ca2d1cc7bd122aab1e5c7735b", "0d8c5ba833ce8a8e0dc4d771ac2a92fa7841bae2d4116f331df901dc5432276b", "18d0c9666a3be4773ef6f55df88d15ef6ea35e46dffe79f6cd329abb33d132a3", "2aa5ec9d1e114aa58eb9e15c33db2c09623d18302c872fa6f53fe92e2a705a78", "5e861f37d7269bb146bdbd8766f4538321f41f7aade9d0e3d6969176d6e16130", "0641ba85ae32b0aad30301896d9fda28b86621e1934c16b8e2933415d678521d", "975819cec0354b7cae9386428ff49d4fcf7d1e5305ac4b1d0e0144ffa9dd4a56", "126badabdeec86f6bcebf3f754ea784cb5cdfe6794a09b45c047c5e0d5a48e49", "0d41ebabb215d397557131857390a7a28c3a1587d93bedc0866253c49a319879", "8093649674ccc4e8c447efad1c93d1da603894cfe7f2d4b97eb11ad473cd811c", "fa5f563ba196fb32dcf31ead34a2950717e454d41c2fbf13334e66b0ea427dfc", "9728e6e4871b9697962f4b6257f21516be3b1ba1aefc56c2ecabd990dc1931a0", "bf859c049af62bccf9b693f5cfd4f6c5685e51670a0556e4aa31ede161c51394", "5679f569a0b7c959333fa2075a42a2ed20578183c9c723ecd81fe9803a67b986", "fdd53f64de46b85ce407c861d8ec7204124f350506ce369388d597bd99dc2814", "cee74b5319622aa93d08c00eaf00b58162547d2642e9e793401d4a9f3d3dde27", "b7e6b081bbffff9c3796e2e8d962b1e9b7ed275a3530d093ae76b09c71b39084", "e6eb3a637a48ed55ed10a00412b6cfafe866692f484be0f3cf5b3a7f0195ee4d", "f61c011fba44fc364e394d6e70e6cbc8e9be545e31af77c857e2b87e818d3e2c", "cdfbf2606868d3b78b8714db083283e0404435398e4fd8c8fcb6f9c0cc0a358c", "52d89da0a618ce96f4529dc727af8901385ded2c09906ce62d40b14fa5dd8ae8", "08b772935caf9a9d544283c3a13889fc0959a5b1ca3bde93a53711040936e515", "7b21a3aa61daaed3d3e0031167c08f6ee46d424a322e86864c22e26f9fb9adf2", "c78983194ef85a650f20e379f608468d0b435b952852abcd629b19015fb205ef", "fa296f8e99eef3d6416bca23e7f19be7313f9106ff58d7ba908afdb54de1fdbb", "0d3211a1fd26e13f2757ea6133a3b0979777ff5ab4693115de2e4d7d56fd3307", "0735ae74f8d56e36b3b20f275443ef4915c2301573f0e1851021a874ac188df4", "6ef65ace091a754165a80f5042044de12b5279bd2c5aed0c40237b821a8162af", "296ca50d305f18f841f0eb1cc4f34d7bc4de7813eb3f2172084d7b315b10b673", "7b4fc2bcb0f1348e7d580646f48ea4d93c91f8005fd952172f87d135573c6d89", "3a20c0cca5c556737b95b42dd7d21e5e992fb77e13f73fbc0e1b2a21a39fce57", "0acb7d35a54e4c667c5cc02914147c3b43ead11851092de898ae0e21c1b174aa", "ebb79ec5c4949729f9a0e14ae1b0464e3f5b09579e6a45e59947dbc8375a8023", "d2817f0f7886d7ca8760b498bf6441dfdc5ce54bac7046736dd3ccae0b8c1b74", "7fb38cf4a63fb468584e9ab18fa48f88e03151892dc955081ffcabcfd2d929dd", "b8224a88168640c476a4a6e04a287ce0aab0d4a9b758fe4183c4942f0a0ccebc", "449f03225c28e9a54ee392cccb132ff36ea450a0f010e7ec6bb94cd0f88cd655", "33dda834172db24c8d892d11d2d316db4dd143fe973d8d58a4a9e6044f158076", "a740ec4c9313ba6da9fe5ba021a6efb9eb9c45e4a5c202c1a5276ce6c872bc40", "063942224595dbb07c4d360c9ee7d5150e0eb5e65afb4f883285ff234efae4d5", "1758bfba10effc7fd5770f79ca15331078e502ca27913c34b8758bda0bc93daf", "91198039ac6726b77f1c9e785beda9b36c5f92bc48732441badb84ddde14da52", "7097f56d0ad682e971cb8ce44a068719e5d15a97317b89c0e3ee579d77d75726", "99e2e3e1688641689f2d43c672d124bb1a04b60b9897ff4f396331553b064ed9", "308434e10b9c84f59d85c72839a3f29d280e943309e88dae46658ad7ccc3c502", "192e0b418cdb7d46b8b3e1d9475ab00ac2cc7e0cd5865bca7da9e492e55256b9", "dbd7b85179ac9133b2907027b9ed6ac21141983f6964abc8e8b3604fa241dcc5", "b2bbfaf924e446bfc20564b4f19612b349003e7d41a2964b40c1c9b6d3b51ddb", "40c38398d930b7cda82b37220a29c17802ce1c1826a118f80b6ff5ef694d1cd3", "eeb7c68715ce34b8d06e4cfc82e1894be735ea513c79f3fa00260716ef946559", "4ba2eee2aa171e77b5af219ac84396963e7a4f28e5aeaf7610902e1b8d396941", "58a813390f1b380b31e56129b55333f5ca5e1b84d2be6c3fa99b74ffca573f95", "23494bf849767dc53c6fc9411bdc0e6287c30fd8ea725fa4013042a4db98ed9a", "6d9fd35ce5f3b86e77b27d9e98c8ed3df26da2c15fba888692ef936498d7a13c", "3ea2a7214f77bcaf4bfb9f2a40a079a2db542ca74c7e2511ee82c4d8db9fce9b", "839df4247d923cd9b6e48c32d41358323abde937251bee0bc5ee66256d4112a3", "419095f036a7ffa3e4d1fd77f81aed7843b7cfe3bd5383aebd99a2e9920a3dad", "8a9e12ddcf19e5e1c4729493ce9c81c6572f9cb616b44ed01de62083f1691098", "9f6e3fd29dc6d0281af8d93f4cf7990bbbf06b77d3c6205016ff5a9bf4023d5c", "5ec25fb7994d2584ff3432b80e7f043827c79062251394722e089bbc6da2cfbb", "b79187860f70e6621c96fb7684222b1d3c47c8febf618d5819234ee9b7a544ac", "bd78d3e34db0ec088b0453875aa119fd09ae26e3eeb046d10da747efc6eaa8da", "4ca3f5751c54561b47f46af38a6c509b410adc6d77c1ff3ad3ea4002b64412c7", "fc62d4bfa04994b61e193cd9eef956c25b05e2ebadbe840752abb0dd762e6066", "5c3dd75d31e7a24c20723e84fb959933bf503e8ffd055549cc478c36f517c605", "7c87bbecc67905506d10418d062996b129b0f56ea4ae9ecbe0f7bc04a9e5c12b", "44789243edba0d1fdb005d881b028156d314d5de116fc875168878d606d36d9b", "8829c7d2618c5514505e8f279f789fc17917ac05633331ac50dde0d2440d860c", "82997e9cb9f04d2d9a22aa99fc66e2b20b1c64fa774289f6df839807f368938f", "8e0d3c1ca69464e29a9dcaab1e2f4910bc5167e307c48d8e8de9904703c73943", "99d54867d165cacf958ca086f27b335b156ea6ac3ba1f58c476acf2f3235a136", "31b23bc128f79f1416a2ccfd5f0b16c610b8f2c4006c14fe249b9eac33d42f86", "dcdc84e209a98c0e0c87e032bd349dd3d3c7267497bc754d53a1ec3b31277c82", "cbd11856175e62191a18aa915e052579d66a01a6c57c8b9dd8bc85d0a6d52d2e", "da616be3aa404f69e571d76d62433d5f079818c9202e00e4e9c4e70bd3476572", "025358c62ede22cd7bd5f71fe370303b3d6e0ec4ca44afc4f2a7fde361520685", "c6738ad1ad64a7dc12ce575ddd82f06e932e35f4372d2e6c76c09622ec07945d", "cb7b4ece29d42292ae83f1d5c26011655c0229d24eff18ba57e7db32beb03661", "988aa7b900f26057a3ef0fbb681b3060ab444d71f8f5f657680df7aafdcdb3ff", "b00afed023672cfca73a6ec18bd4dcbfa85168b62555b7871e55fc867b75a21b", "1c989c51d67adcaa548fc506401bc2b46282ec8362b0d96d2d6711effe8781bb", "13077642fda41b474bc15904e450c6ebdc84be7f448ae65c00c2bdcb5c1f23e0", "c59efae968231ffaf9bd46573d63964fef16dedd5fd76acf312f540ecdf913cf", "83df2073269fbef9f3b787d436b4f23f3747f6515611e68c5381a92e2dc453bb", "516829b3b6dd52ba1fa5a336e561e8f6e22a0419acfa40cce8126e6752d1c040", "a26c671d02af66b201143aeb395fedb7fc501ee52211b1ad92c29d8a61ed1b6d", "c53f4f729ae217c501a6ba5b773f9ea4ca147976f2d7df02e1c08d9b52382dd8", "195c372d570ba021738e276c4df3f9223a657a6e9f651512ecdd1b98e2ebbb03", "d2f5e05750f3f0729debdc18c7d460420f0f5eabe154fb1cd257ce414b6a7565", "41b7a37e0f1d5aab0883bfe2a9a98520760b28ade80b218bb32b478ee12ce078", "5c72250751f6f11ef5fc71871ce946be00268bdf0dd97a5d4757a72b33072477", "87be58ac55d10e229963192412ebfdf3492ba69eaf90cddd111d670dbf25358f", "8218e3fdf48d2b8f8d6e938a9cb3bf265777c977849d2ccf70814507e5404a28", "39d62ade0d267981657cfa46ec3e5238c0268b33623980702f107fd8f9a6a713", "74b77a872b6ee44b7e1ebb55abe4601908676cbcbeda191aa494e9dd76ee66e3", "85f91a4791c2cbc4a43865b01cf6c0e1ed2d578d718b6633e80ac246f04c0cb4", "d5ca5c07aa2ae5481e8d6956e4a9a5b119cb9afe9ce61f96597709ad19a50d7d", "d6a534e4bce29afe36f838ed4ba6c478db0589c148733006d37b52aa181e4d7d", "9835b7cedd5c7ec53137828d74eb1cc3d397615c4be19beede57ff46ff450621", "09e9295d118de734689f47f77da553f0e31148742851b86600ef3066a9c2dec0", "7c3cf43d03efb2805ee0261070acc245fccbfab1ab6925c2f68a34ccda572cdd", "f9c2c4c78293549aee1e242f4cccb230c3dca55f05e4c54f451453bf3241f013", "362358488df8bda8c64fe5bb3d2f88d11c499535270a48b693f29bc1d4458d79", "fce761ec4fed291ca15c5c827d27406a1820c923bb420b495a3fb9c475b397b2", "7a7c9bc296f7bb867990842c37b76cc41b50e97f0dd568379835afa149ef978c", "77838f0ae1b349d80f1b91da950bfccc7a29ff3022ce04a6ea9dfe93b0df4d38", "2eb96f4e69d04c43ca7bd6621ed7c2e85be7799058e1b6abfc80b29bd23a5168", "b87c5ec257e62a9538b2f7151945877387964d73dc2d9889d70f68447f3fb7ed", "47347758ab207315b786eefe05c0e275b25b01cff20052c1751af2de8ef48eb0", "57d68d7f3021ea899398d88a684bb69744c9a4b2164515806fb15e1e9050431b", "f8d197ccbead024db918fb8c157bbf2963d081486ea454f1d000ee62c1ffba6c", "8a9184f8bc46ef1148d5b09a20ab08641654327ca7ffcbdb10c1563afbd93158", "520ff8fddd346a62361fde8917d70d3f75e82894ec791f6b803aac1e0a96569f", "636d6aad8d85a1a6187f1eaadf189697fe41008eb7cb41745bd4370e0cbadf2d", "ea0f071edb481d546515b16d90d8b1631eb617acd2f2fb8d58c06be0ce244ef1", "da0c5fb7addf316ce1e303ba9e302c53655c66e27699e578f0276ed90c6f51e0", "1a4cb16900662906b73a2411beccada045abca9291b8912f5cdca95d037b0256", "97084bf303ddce259389a69a3c9bee5259c8c9868e1ee428acd823f318312bd3", "9174a646b60ab75fa932e59efa7741978a314d7c7edc44856c9a37cd6164b117", "4bf58078a1541a7b2555e853c18c2a894f0ccb2e6a91657ae4d00edf95ed1c27", "30b6aea2235a910684061f02c524407e7fb331fa232c08daf5550f4f194a7458", "138c91bfd61589690599b9313a07f7ce922bf61e0de33eba0a455ce813027c80", "0eb28065871d482a5c0173fc4318a25e59f2e70a27b7695f1e1fbbba7e27a137", "bf6c087c0091afe3632f0a1e3e23b011226c539041bb5309b97a71ccb5cf8846", "343604df5e244c7e5e6ad5585a6d3abf88c062688bdb35ce0d11740c6a1f7cfa", "7799613f32a4a5761b09917610ca7c268e970854f6064d5a81a947c0d5797b54", "89e1de5ef7bbcf4b8f6c8d22aa418991690839ba375dfe96abe0cb88a8abbb7e", "36a23bd3a631fc3f4a666e4ddde7081dbe4369d8708c770c36dec8a0c0931e1d", "3cf30c525574b7c6b87af160020b391f0c73f3c0a1cf994c1d6cf52fbfa09c28", "92f73254c915e6fcb61647258d67f49d004462ca25b0ac0a5835d5d7c808aa6e", "d5c5ccb110ecd926a8f9038fe263b3dc954b7924b11645082b06775665df5321", "f912cdb6417202aca11770b6f7d92c7055fc85837a33619efa53b4a5ec6cc565", "1b1d67f20d0f71a09df171c2f8e2db7c1061e30dd0a9073d5496d898177b0c22", "8dfb3386db3b068913926ab4ba6a35397c709a8269acdb400fccd70d83f49762", "8caa6431607545d9ee871fb3eab4bd5a8562f0fa770e8fe191b2ea136ed956a2", "3fa8e2f9b7ca72fd961f74771093df3b870c3cddc0a33fca7e97d72494b4f58a", "d9dc80c4187f1d5c0d863285ca03702dece116f172430b929e3a0ad1679e52cb", "e420702c9357995838b5a47f772dff6a36a7299d33ff885ee56a376f197fb959", "3a5c845374521ab74804c6933aba30a8612fc17ba74d95a92e874eeb720723c0", "0355e3b836d317ef861c102686a143e7c71964c52a8dde2c1f82e2850135dff0", "cdda05ad84909792d1409cce28cf507014144b69a692b2842bb55cce2ec6120c", "35b4f7f544e158572a5140217135f7267f64c7130687a4207439dd995c36e789", "ccd823f228187b700febab3254efe30e34f793a5b78fb1ac9595ce8c5af7d97d", "0cc1de5d97a330a17c3a8262e0e4c56d24b5d24bcf3a25c721a16d2b3390cca4", "15e39edcffa49f6fcf3aeaeacc2cfc0386a1591ea62603ccc2fe38bfb9a84c57", "87c4de2f8e1048adc35beb264ff6c84f0c521e91030ca58c223fd8c58931078e", "7b3141b0e21f268dc2e4c2ac653797f9c7b681c4ac871820b7c717da5a1d0b71", "786a0ac9b0b3c03e189f414dfbeabe03b90c2b94f87e8e6e498c3e2dc755050a", "343a7eb8abacc6362a42f94bc37f6a797243488eef8216b325dcad9b13f6a8d0", "72381c3c703a545c07f112f8bceb91d9e328a97eebe0c4c068d06cbcf1fd42d1", "aea7f46571e286f4bd717f45a4e5a493d75e6c3be42c82d7ec625916d656ef33", "178a413cd115bee8855f3eec3fb76d34a7374d812f834cd16dab16a462509846", "9ffe788697a64d32fc38446d7feb41320a52f2a875df756ca62619b5e3d8bb0e", "3a20769845fb5ebffd460513c9d8a142b08489aa9c51d86f4fecb086ecca2707", "8a7cb569f071b48df56322d5ccdecbe11b531d94b3a3ea224434a658ee886e90", "0218cdd8e1142d66aa9c14388867c582a18ac2819cddede93fdb6f8127f09b8d", "381faa5c8cd37fd7858a52ee8ec65363cddd3bc2812f136601098ad42937d6bf", "5f1aeb07572d28bdd4fef5227e7bdf9ebbe1ac7d3e020026916f776d2360787c", "20d1cdefc62c888732f76d6eb967d629f0fa807b1c152e229c4bc07e6feefc6e", "2603be65ab3856c3d13a4013cb33a0f301cdc01e03840003d886e46f719a67f0", "a01bddec629eca0fd8fdb400d79477bce06d462af70e9a4294863bea85e5275d", "ddf21620432ace8f4ad7cb7c8305e7ad30c58637ca6dce33f1e0693e9cee5f74", "f51fef48d0af209f1fb59ba51ab4b8b21e89f6ee890474902572c6cc69032c76", "9abd139661e66439ae9a38809f532d1d4d44b7f645a969a67c54021dfb93b3be", "a647cb294f805e09cdae093d497c906935016cf44eda3a698d99cea57d6e15e3", "e37a461989b1196123642d57498ee9430a49a16ff93a81cba7be6d26e189676d", "699da86382352251672ee854ec8c0a04cc1097b14c6907ef35b86899a670ffb6", "4765512e7d7cad0a064f3ca245681571e35568064974746fd7d2feb0733fce8e", "4b56e549643f51e831cded27bf9b65512d2dff9bfa747356d2f4e53d784106bb", "7ba9917dde0801410d143bc274bb083a92b9f9981bfcf2ba5b0eddbfc38d37bf", "e969613e0d81183eb4e76f860e7874be912d78169bd0c9d7c5a5aa7b5626523f", "888c92a4a7ac8b45c05de6202c7319349acdc5c31a411fc950f7be8447a9e4ae", "5885cae4d9b61aa8c0ad913bd4e63a94722c79b3dd8d7e3125f69674d7226bc1", "7ee70c620772117771718e6406f48e9f68edf2e97323a55ed0490742614eceb4", "7a6ab28b1859e133c0803fec619bf9baaf626d433981210b6ea6a5814e0864a5", "0c88d0958778cb10fa8a3993266d1c8be41cb2b756a6d1f7370467a891834758", "ffeb6ae52878ad3be786b7351522938d51efd328b589a3cb6bc07b82cdeadca8", "7c634406f72fc58deb33c298b2d120241f6f0f031c39e8be92746710a96c3642", "c1bf74c6ca1b6de439167d159f95904ef6b54436ef6c1ef580cfe6cd1957e4ae", "a53aa3fdfbc39c8a468bbb38453bb6e3558a4af02d36871c17e3599ed3267469", "fc41fcb6ef0ab1059b678995b4b56776b78c2d9f9ce534431edc58ef763c29a2", "da9c876833053f324415a4d4ad0a0628194e31425abb97b97ffbc04378131a88", "3a6f2e5c341059540b40283adce915dd46260bb470e26b028c20699dac76185c", "4a976cd637101bd78778193e6d79542a02abf9e733fd47f0573e42505bb6fed6", "7a1650632d79a3c86b76390eb682af3c0ea42986e4edc7ec46f09555475133ee", "0db1df5f24604e098ed2ff70e397393ab67c5fa477547a905043a1b6e036ff5d", "7a08627687c625ca1aec6d395212c52b3169d182dcd63f323e4149b16adb45f1", "d83bb531c6c95bc2b1b4c05c885ba0964b54ce5dae9b361f7d257a64dc8679e0", "b2e88d93b651e359462565ea8d786595c1c555e387cbf3af97721c281dddc41c", "9a2b31d056fe307f4a8d49e78982a31364ab2b3ea7bc929e430aa6c729c6a7a8", "cd59d5b660513e3ae5bf2d026a6fe01cd7ea9616a14eaff447646f5c68aa668d", "44e96f9374ff28f818a92ef3fae6a3475c43d64f5f6be34e0066613d328672c1", "d8e804df88c1c102928510be6a7723ef92bccf1b7daea95097293fbc75c6851a", "116195ca196e38b579049073d118d3370e4e68c59cba434128a956c285395b0e", "b28a06a601a7e69f49aab637ba6cd61cf82e5485ef5b797a11832d726288cd27", "333e0d080207b73d33d34a33e60255381a97ff8f930ab0aaaf6cd8774c27bd2d", "f52869858c5f021eefc7923d5f80d8191f5e0acc12112761e2a5057b6391a93d", "613be4574b7ef72210189cd6e39227d03b260e2439d93b1629e7ab66a5f8a114", "4989d731f8ee4fc73d94c8d828a61e4a617b85345c6721b659273a4530de5bbd", "f6ba76f9e138ee07326b5692180c48ebd9dc7d421caa881cc922230dbfc82aab", "7e60bd84810ac78983e2ad9273a735a51139f6628afd5ea5a3bb4f2d00373897", "3a851f8b809fa5c99afb4a81551365889e6ecb23998335e41aec6fa12dcf963d", "c7d9a313cab76d2b17eeb0f89f22dd61eb0ad2b418eaf715d96187b5428174ac", "b1095cdf163a00d5a2fff44c6e270641206b878bd9530d53df34d731cde539a5", "7ff58d466a2b8aaf0737972ed99e832a23aa28684edf7f74ee5d3ff8fdba1963", "5ce1df19d410f05a95119bac42c65c0c3fc0d82f43f555c85fd86b74be52f4c7", "7752378f367b21013c73c13254509c6492077c4ac051194d281dbcd7de3bb829", "f6c521a0ff9cdaabdf7c8cd38f5a6d543e5b8a216deaed7900f5405adbfa7fb0", "403f4eaa98d097111cb0018df3de975c1ed1ac19461e06c62791840703518fe0", "9ffad69deae95eace8e377f1bc9f2206d2181792612bb40317f0e831f3c762e8", "eccaa8c60e7424962ddfe1c37c3d1e59bc6cc4c2cd1a98623146ec454fff0d2d", "2c8462ce30b278ad30af46c9953bd1e127a5413e6a1daeb28cbf19b305f69277", "43c07b0c541e80621004afd65bd29c0e25d0d11560d6032e2e3d19434450e7b3", "19725639c6a98fcd3da1cc7d9b1f3015235b94483c15c8c02f9ddb1738c76e81", "6814da09783e06bae9c2f27998ab19cf4e2365a2492eda402f7c53dca24d0836", "b08c0693fc8a2ccafc3f5fc6fe0b9a9f6ee8a7c57b103230c3b76b4ef28fc709", "85c79bcf2a0cf914842d2846d6bb4beaddd4f2d04a73b82acdf0f402ff55fc7d", "c91b9faff25f888ca6feaee939bda5c0aa3ade16e04cc13c205ddf29f78f5504", "4aed5b2b364ff5025d9749615a983ba380d1ba55cc3c4dffc649c4d17051ba18", "5a6a4a1bcd171dbe721c3fb4b5ad7c496047331f5b7957f1d649ea1c1fef8c2b", "e59ea8acd51bc74943da539c5eb176ff257e5cb809b4e32819796b45807f258b", "3647001bed7ec7e7421002f063d288050ed27821202f0c4686342bbce9b2b6a3", "b79a6981a9eb2926a895789a9ae11b2a581fcc89265a83e70dc6477810696a69", "4de6d51cce2654da843ee3a72889b3f1d7d84c835070ebfa01c638fe66cfb24c", "c4186f619d36babe162550b1ee28060c62cf9d14ce70bb70a242e20292f908d3", "decf575a3d291896bdd0d7c380aaca3cb603b4f351765b7f01648e7507fc9f29", "3352c5d5befb674f475b65e1b32533645ba4045c60d63b5fcebfb0242bd04c9a", "f9001305d83e90d65cffd6a2dd2843edc698e507039250a838e24f4466003a34", "296b27f8e2d8275398888003a938d2b46c63880ef1d60407cfc577a89ab25c70", "e6cf5e2018133ec2c7c71c2b7fe10d46747f0b474d2dc700304883cef833bb84", "2d64be5b4994f4c6d34f03864c1aee71cb505aac419208caa6246d356aad55a8", "5a65cf795f1567eadcd198de337171c21a58d926ed7c46cc93327d3080c7dd45", "116367d16016102056508b15f746b3e50a60c9368e63c15b4206dd362895bc63", "1112af6ceff7a0aab9147644fda23ae1b127271a3feeae201083d357ee78bccf", "13cce269ae4c56c1ac57f1ff90fd4c4eaf778ede2a5bf3e49d22c869fd2ffa58", "6fb074997dd5cc3b47c67d3ad6072080d4ba5b5a0b2e9a4bf4579fcdf15bc84e", "0aef3226ec9f95156f601bc4d53b94370fde26416953491376cd9294f3c8fa96", "f9674587089f261af1f393374284441e17b06b7bdecc8f2871b2bbf16865f31e", "e0d254d9d982b19013cf4851521d6933d99cfe75b37fd6fb818d1bb393187419", "0ee3ceace8160b5d14bc3b7672856ef313898c4d2d7b079d4c67fe5a8dfcd471", "c54a3b332831a36d9c0032b26673d95ec6859c81d4e24acc60284e5b6a7cc1b5", "7ff2a7bb0a623ab0aa12fe096c06f2e9a13bc5591680b5218679364630706e86", "db0341808f2955bd55b6f37f170440a1e3d29236aae479e13a3a312ad2e55a82", "98022d634ad8270229e462e8eae5c1a6164b896100b20b84253fce48793456f7", "3057d488d36406c2ba0084a7bcf05dffc77f818f059691f9b48e49b0bae83795", "6a6f10be2aaee8c880b779de95771f6a5a72302d96310a9c01397ba8b2d926b6", "0151e539d35e8b16c9c4b4a76f4d9a7ac8034f631b9ba9c2cd70450b87c3a5ea", "776033e65f7e08cee93d90c4299a6089c7bcb3050202f8895cc5617428cfc76d", "d67aa292033bd9b203f24417c6186e282cf29dcbb149a7ccf70a2340d98099ff", "865af381ae0d76cbb814ace44ba481b8ce6a1da8f8c7505be9c52af6d1d36a22", "f7099e0748f356b03d39ca9edd0ed594d89f9323cd03cb7a3d017884a360da95", "792874e671d44c3ba81da436b83031db6e5b209f8c07fc6e2683906d7df276b8", "9833e334466ac1adf3912584807e41a2565d67183c699e8023574a1903673378", "f01e391ae3dcb87fddf04e22d2a7a72dca7f488c4d367093a7283b6ce7bf035d", "fb93991e891904b799a4feb0f5f844637ac1921bbe697a6eeca46a8616a4f099", "17bc06cf386b0eeed4fd120235c214ec9f90de8e138d78e20798e0db9186ad60", "3f9ece1197f8c91ab596bb989e9fb92c0d136f6ae13204741d0cef4fc384b838", "de1e3b10ece7d069a50e8a8720c868c1c643d372f3a3a8555363d7df18432b79", "76da6151427b591d7924111e889606e8ee6d28cfe3c8585241b24d800cf09cda", "19f1d87e1a1c2c8f57c9aff1e8e4ac5777100dd5805051865376d5ee9444ecf0", "68e1e239eff82569838b347e9001277153105937a3110f37dc4d9c0ea8eed1c9", "c2e7b85f3da9e00c2cd0a8debc064b9dc0ab0221e2a0bd5e87824b26b78b8dce", "7b3b399e7ec9de29755318cfa687778ab23a0fbeab0c62eeb5854e03b0c6517c", "91f587f2fc1a49e17fdecc789df7cd4232a889ed242eb8cc37252a236e2aa5bc", "6bbc44187e8a0b3396aa4a3c474760abe9e1af0176c0593511a285da52684136", "2e8abdc5fee50f906a120ebb432d3c851231f34f5ec2d78264563cdaad705533", "fd63f10fd2869a1633da5bca885d8920e4525d654ea84019d94b456aa9267a31", "b8f1ea3a61c04b9ebb79997e41c5272bdc3e20d69b5beba06ed70694c74bd34a", "87f8c3cf352053ef95eb31ae5c96a3168b94e2e1db9e4f1c2a4fbaaafd7ae355", "6d0014c2a79c3d07a3f9a564591f6d91950c820e54009ea9c929960b8cbebcbe", "4276c3a10d4d046d62042a5fe4f1354e34169f8162f654e6aa9ce37f6f2ae5b3", "8b3549243167396cc458b76ae1898ba2e8c6b102df76aab2ac0bd8e26b2b82ab", "f1f2fd7480be0a6ce85ea8e55d05a297ba2d6ded44f3815ddf71d4bd46ae1722", "3b17e1e78268029b40a1e87839867edf368c09d56e77703854dd0700ca2846cb", "910e6fa9d60f9cf45bc285a976ae5d0fc1cfa3719a40d7f08508d04ed8bbe100", "852b4a6b9d1d25a13ea177cea0a5cab9d03a9d2304084ec14c1fedd059f42637", "3b58bd15ece4fd5a961044eb85683539fa6d96712fe7d91b007713dfaacae306", "79cf4e5d8aefdabcb33b255ebd6f75f830296ea3a38702415a4d01aea234cdfa", "778af33ad3c0995053bd2da898f609404e010f9ec2b8435c03afc7f35cd4984e", "600b6db8a218682d5c776c56c6b77447908511ed8ce46109c63e33ff4b04aef3", "1e460bd42b8037cfd103358596a02943437e368ab7c545ef3945a61e095ea9fa", "68513ffc8b25c9d736b61f7b821fdb70a9a9da948c7430f4e3a64f6343aebef7", "9f010a54e3ca5150daa82564b7095bc4f67eb3fb4ef0c06bd335441b96370bab", "985862b040c53ff9d840a681323c16dd92d46cdd53c9c5503c1650fe20db188c", "272c4db7ca2b8c83cd70a71a44596aff53f28a3ab5669af19174806af5d1b800", "c5a61a199f679d68568d7c2789b659fef9e6a9d0063e2246c2a73d8b0aa5fd72", "735c838a3da2f35d84276d786af2d5546b19a1969e031b8246a27e0b0163a062", "df095bd9371098ee7407844b8064dc9fe4c0d7c29c1d48418b8ea028cd74043b", "9cbaced9e44f40dbc443632d23b9ff1bdb34518b40fb3d6e89c75a0cbb288818", "391f6334cf6d4f7ddffd9b991b0818497786ccde70d7f0d9613d498e5438140d", "a8b06fe5a79c3a614a5273720f54c9e84aa90155181d3d062916ac49ae320076", "31bdbe16bd30ae4e899a865116a22bbeffa2156226025b08badaca1714d5d40f", "690ac6c134dbe05601ce2c9abd3458db0879ca189d851bfe86909aee3422182e", "7707d971975421bb21a677a0202fde6e7fe830651607359f8e8f5c8991208faf", "61f38039a3bfd281749cfbe54555c06643fd2f6b7281988780600a30b3d37090", "64c84407fb253166b806265a8330985510d369a8b75a3e06d454deee554c1829", "408d37824046c8a66d611997a571f0a27a7b79ca87a84eb23be4afcff54c1403", "2327a2b8803a733ff5c99be64e2abd683f34a75ebca395c9a2753ed8db95aab3", "897dc4186c8fd4b6b440f9082e216e9b6865b6479d64f7446bb3d94a0863f522", "d434865603a66ac06066faf55007e23acae331bac17ba5653cfe1b7e91ecea9f", "43719287b03b4d9f5bdd0d18fe036c90485bba2a16ddc86bf29a4301ff911e23", "e435dd56822a479fa3086507f895515bf9bd54bea6fa276cd68ddb014ea1d969", "03cb25a4879ffd048c35a30b2447788abd9f80862c4d926304d4ed2569ef64b5", "3f72c958fc9d7ae9b44171960f68dfc4580290927d2086b2e28ac94480746a5d", "de73b1efc22417b6239c695086edcbd73552b4fe9157e0866fc1708200677841", "c4ef3f7314bfa032b72f7042550ffb57d3720b0fcd59b0c12871e988c192c195", "4381629733e78c30088ba4671bd987460300d0e6d88d436c56c89e60da101c06", "279b3318f44adf1b9b2ce1c9ea670635a517d8a931070ac462e30fced3f6f93a", "e28eeeb548a44b3c4a89075d94735ed704abda01ce3150a77464e1204064bf89", "d2183b6236948da525115532e74ca92415b11784a7ebc652940527722bb9bf47", "0174681b91f5bf523cb94f4ba52b75c6743d76b4b36e3176b7aac51a566dad6a", "2b749943fded8eced1d458ff11cbc3307c8d0deb8e1372f6a2b920f076bb4ae2", "af9ded5ae053e4cd898cd68c08c9ad34f41d6e3393403bdbe4ecf2f04356f7d0", "0babedd318fece0c33ee8c525f8c4e9497eaf630c7c85fc0e6effddefaf455e4", "023deb31e8d0e25fd64455d25a5a61914b55c7a8f4b4c4726deacbb2c54e4fd6", "267eeaf0d4dd46f5d4450b1f7108926d20d0f58945fe9e5199861ba66582d667", "87448312bc4e58a9a8956ae4469b03f47e8387791234de134e35a510a28d8583", "c848607b607d4840aea10622214632e091074da774d76e7b5927dd2bc98c3ff4", "16aedeca6bb67f6580489b74b8b7f545901384d34e44b3e977a0f8d1f03c3d34", "676dbffd85bcab7cf3ed6cd6aeeb5b00bf0c9d6f5e11e404f8c92b234e804291", "ab03e05bd72fb18d8e8184fcb09685d3f9a4599022ef36584fdd17fa34828340", "be73523e25d12f4a4042ed920ca72f618c4dc3ed19f48df2be902e2116317622", "42fc56f35773407ce725b09e40aa075ad6bdc15b8bcbf2ee4e2712d0251da1ac", "5de8a5cc045246326f2b35065d7c4a12e318300972e47b7b72a46ad97c332dc0", "9add82e311ee6c5b9700381ed202d4ae910290c15927c8ec9a75dc2b4273d9c5", "29cb61af08ac1b1844c33306572289b5c9628b2e95674e9aab4b5f628eb444a1", "1f7832ee25bbfdda2395f6f58e185456146a22dc3ebb039f6bdda1cfd0d388eb", "64c8b69854f3c8b1e6ec36e366eb02d778f3afacad2d72c4b9876eea87bdc951", "e893f0bb4dd6f2c375e6d371c89412884a8d2d5092571f0d62913c75151325ea", "892ed2490ca13bf1ee6e1c9fb54bf23c1b0fcf78ed4d47c08eb6cce576f92ef4", "d2d012cc1e2cdccda9c4b840b16ff3a6b79c128faf9822873f6fd8c935e61905", "ad077d4f259655733262111dfd21ddc9e05f29ed512e84c71cd7272be744bd9a", "fc9f695ec161ce465f9402bd2b4b6d58639315ef488404b788e32e5ed2896567", "c6acad6d4a95baf46e89af890035145f622e730d14aeea009de23e7bd861b32b", "a06ea1598885dbdb9880f62eee0766710a926b46bd9888ed39e3fbb3d10ea79a", "7015b752180f283b2813bc701a5fc21d44ac901e5cd028baa049bc6152a03419", "492fd10dc2f672ea9d04b76e871bcf19bf1f87e61062d4f556ab03026ba17688", "5685c8fa9fb4deaccd65c3985513b4ac4c83465d6d6ce1b41e9d021554f05072", "3f24c594a7ce7fc93ad3d6626160e3d746175e8faad4382d1d14e3200da9d686", "0939ccb22439a5e156ed2fe26479a611f54ff769a88389bffc5ddb86bd739708", "2e8d3c1050330e2ca36560b945a23f56f2fc5fcd3e0710b3ea91f85d1a7152d4", "107f05c8a8b61e0b987a351b41adde227001477076210bc010d78f3c6cc52272", "1f4d4cccb87dc24ed4367791191794917d8665b03889a30dbedb8d9561fe5e57", "534ee85e59c7a0e36068365cf92623248273780abd5b6f90bff816b758deb762", "5e22405c288e728b05d3353348e910fdd218d851931b2aa5a3c78b7a26c078ea", "25caf0c30f2e572f1587e879f078afcf05ad8480fe1158d2722ca6d148a667c8", "3460e50cac2a3ece44eea8b44ee06d59201c7115f735724304e501bc24f1c587", "c895672c41a3fbf6747a9c67bfa8aa8bf6492b355806ba7341c4cf79db241790", "804519966a43818bd4d901b3e7e2479476af4057052976f2d94af08e33b202ca", "4e0ad8cb0ebf78fe9e45b86351524aa4eb6ae97fffd6e501c5f96f4e8d68a251", "56fcebdef0b80660ee35d9b0221b9e5e47237ab124de80f36312310c0ee231c2", "43a416246ca4bdf8019378abdf8723309ec58d74f64463bd7ac48c34b8309b40", "d6f6a42162b946f2eee4f4e683a460e7608d914a35a86e5194f676cd0cec36f2", "96545ef3f0b087525131d17cabbb81197d01e3ae74f1cf2bb9362f0ee88526bb", "837448595f4f65c72a876201b520b2ee9797ac5fc089c5559f40b77614038b33", "60b5f7f3cc993eee0711ad92a78f2f239055c22ef624c0409025811fc4c9d91b", "4501ac8cfa74e1726b3ec5cbea7d2e90aad2c77a0d46301e8e7f50fd9ef9c7e3", "bf534196293de82892d69820562ca717b0890d03e6fd723e5d1662ca68b18a07", "5ceed4368937ce2e0b98902a9f380a8d294888318acefaa3abaa9fbf50cb3318", "2d5081f7392c2bb42a69e109b3c57056b70f8b21c3403dfe8fd94f5979cd4938", "2e7f0add5bb3b3a40015e6d27e9ece7781c70d1fe97d7d8805472b6dc8f51ad3", "10690384d95eaa2f12a2deff65da529c8816f462e6fef0daf3eb396cadbe9ee6", "0683501cf3d715762d1e35c0cb5d85bcf3733ff3f09153fe93858129c0ab84cb", "00fb343bf2a7629073e0f14fd02a87f893918476db79e8cfda565ee7c1a5e1f9", "02b46740c548cf731cb32b34ebab4c2d4b90666144f485eecb40f8ddd0fdac96", "2a5aeceac4e97d1e832deae988e30e48d9538e8d6ddf3a31afd6ff36c7dd1161", "774374f5f95ebb971c1100370a7e8a616bdfbb8e962cc1a07f99afa74f5e1503", "3cde93674d0459bd2dc3ac981531c2eb042d325d20164baba3120509cfa98196", "f96c9f4d18cb37214e59333b51130cb6a8c61f5cf5466aa327be83d5ccf92e4d", "bc2e009ca962a988bb7d4afb59a7a9b873f0fe073941f285915fa8ad70744495", "8e3243416c7e0a6c0229d82725709f1f8a43ea2f04ade5963a6dd5abc15485d9", "b7e3a61b9ab2451055fdde83753793b8eecec1e6980a27f4bc2f5576a37328bf", "218a9d2715ef77ea1d7776e69b94b9629da55ffb5d912c996ead262c59ff21f0", "890190361468b5bed2d35d3410a761d8463e51d05747797b3996f6c86fe9eac6", "9d555141601981d21e4d4830d929a9dec5b21dd2d1f548f0764c51629179cadb", "aa8eda8998560f489f176f848371b7af3d24cdb0bb79a838344fc3afb69f8331"],                  // بصمات رموز التفعيل (انظر codes.txt)
+  SUGGESTED: 3
+};
+
+/* ---------- البيانات: عناصر التقييم وأنواع الشواهد ---------- */
+const ELEMENTS = [
+ [1,'أداء الواجبات الوظيفية','الالتزام بالأنظمة وقواعد السلوك الوظيفي وأخلاقيات المهنة، والمحافظة على المواعيد، وتعزيز الانتماء والقيم الوطنية، وحماية خصوصية المعلومات المهنية.'],
+ [2,'التفاعل مع المجتمع المهني','المشاركة الفعّالة في مجتمعات التعليم وشبكاته لتبادل المعرفة وتطوير المهارات المهنية، ويشمل التعلّم المستمر والتعاون والإسهام في التطوير والإرشاد والتأمل الذاتي.'],
+ [3,'التفاعل مع أولياء الأمور','المساهمة في دعم تحصيل الطلبة بتفعيل قنوات اتصال فعّالة مع أولياء الأمور، وإشراكهم في العملية التعليمية، ومناقشة تقدّم أبنائهم وإيجاد حلول مشتركة.'],
+ [4,'التنويع في استراتيجيات التدريس','استخدام أساليب وطرائق تدريس مناسبة للموقف التعليمي ولحاجات المتعلمين وميولهم، تنمّي التفكير والإبداع ومهارات الحوار والمناقشة.'],
+ [5,'تحسين نتائج المتعلمين','معالجة نقاط الضعف وتطوير نقاط القوة في أداء المتعلمين الأكاديمي وتنمية مهاراتهم، بأهداف واضحة وتغذية راجعة سريعة ومحددة.'],
+ [6,'إعداد وتنفيذ خطة التعلم','إعداد خطة تعلّم منظمة تحدد الأهداف التعليمية وتنفيذها بوضوح، بما يتوافق مع تشخيص واقع المتعلمين، والتخطيط للأنشطة الصفية وغير الصفية.'],
+ [7,'توظيف تقنيات ووسائل التعلم المناسبة','استخدام وسائل وتقنيات تعلّم متنوعة تناسب الموقف التعليمي وحاجات المتعلمين وأنماطهم، مع مراعاة الفروق الفردية بينهم.'],
+ [8,'تهيئة البيئة التعليمية','تهيئة بيئة تعليمية آمنة ومحفزة تدعم النمو الشخصي والأكاديمي، وتتيح للمتعلمين التعبير عن أنفسهم ومشاركة أفكارهم مع أقرانهم.'],
+ [9,'الإدارة الصفية','اتخاذ الإجراءات اللازمة لبيئة صفية آمنة وجاذبة، تراعي الفروق الفردية، وتوجّه المتعلمين لتطبيق القوانين الصفية، وتعزز الانضباط وتنظم التفاعل بينهم.'],
+ [10,'تحليل نتائج المتعلمين وتشخيص مستوياتهم','استخلاص الحقائق والاستنتاجات من بيانات نتائج المتعلمين لتقييم أدائهم وتشخيص مستوياتهم وتقديم تغذية راجعة بنّاءة تدعم قراراتٍ مستنيرة.'],
+ [11,'تنوع أساليب التقويم','استخدام مجموعة متنوعة من أساليب التقويم وأدواته (قبلي، تكويني، ختامي) المتوافقة مع أهداف التعلم، والاستفادة من نتائجها في تحسين الأداء.']
+].map(([id,name,def])=>({id,name,def}));
+
+const EVS = [
+ [1,'1a','تقرير المناوبة والإشراف','الالتزام بمهام المناوبة والإشراف اليومي وفق الجدول المعتمد، والمحافظة على سلامة الطلبة وانضباطهم.','موقع المناوبة أو الإشراف'],
+ [1,'1b','تقرير مبادرة أو مهمة إضافية','المبادرة بتحمّل مسؤوليات تخدم العمل المدرسي وتسهم في تحسين الأداء.','الجهة المكلِّفة أو المستفيدة'],
+ [1,'1c','تقرير غرس القيم والانتماء الوطني','تعزيز الانتماء والولاء للوطن والقيم الوطنية لدى الطلبة، وترسيخ السلوك الوظيفي القويم.','المناسبة أو القيمة المستهدفة'],
+ [1,'1d','تقرير الالتزام بالأنظمة والمواعيد','إبراز الالتزام بالأنظمة واللوائح وبمواعيد الحضور والمهام المسندة.','المهمة أو النظام'],
+ [2,'2a','تقرير حضور ورشة أو دورة تدريبية','التعلّم المستمر وتطوير المهارات المهنية عبر الورش والدورات والمؤتمرات.','الجهة المنفذة ومدة الدورة'],
+ [2,'2b','تقرير درس تطبيقي أو زيارة تبادلية','تبادل الخبرات مع الزملاء ونقل أفضل الممارسات التدريسية.','المعلم المستضيف أو الزائر'],
+ [2,'2c','تقرير مشاركة في مجتمع تعلّم مهني','التعاون وبناء الشبكات المهنية ومواجهة التحديات التعليمية بحلول مشتركة.','اسم المجتمع أو المنصة'],
+ [2,'2d','تقرير تنفيذ ورشة لزملاء','مشاركة الخبرة مع الزملاء وإرشاد المعلمين الجدد ونقل الممارسات الناجحة.','عنوان الورشة'],
+ [3,'3a','تقرير اجتماع أولياء الأمور','إطلاع أولياء الأمور على مستوى أبنائهم وخطط تطويرهم، وتعزيز الشراكة بين المدرسة والأسرة.','محاور الاجتماع'],
+ [3,'3b','تقرير تواصل مع أولياء الأمور','تفعيل قنوات اتصال فعّالة ومنتظمة مع أولياء الأمور لمناقشة تقدّم الطلبة وتحدياتهم.','قناة التواصل (اتصال، رسالة، منصة)'],
+ [3,'3c','تقرير إشراك الأسرة في دعم التعلم','تشجيع أولياء الأمور على المشاركة في العملية التعليمية ومتابعة الواجبات المنزلية.','نوع المشاركة'],
+ [3,'3d','تقرير لقاء توعوي للأسرة','رفع وعي أولياء الأمور بطرق دعم أبنائهم تعليميًا وسلوكيًا.','موضوع اللقاء'],
+ [4,'4a','تقرير تنفيذ استراتيجية التعلم التعاوني','توظيف استراتيجيات تدريس تنمّي مهارات الحوار والعمل الجماعي.','الدرس أو الاستراتيجية'],
+ [4,'4b','تقرير استراتيجية تنمّي التفكير والإبداع','استخدام استراتيجيات تنمّي التفكير والإبداع وتناسب ميول المتعلمين.','الاستراتيجية المستخدمة'],
+ [4,'4c','تقرير استراتيجية تراعي الفروق الفردية','استخدام استراتيجيات تناسب حاجات المتعلمين المختلفة وأنماط تعلمهم.','الاستراتيجية المستخدمة'],
+ [4,'4d','تقرير درس بالتعلّم النشط','إشراك المتعلمين في الموقف التعليمي بدل الاقتصار على الشرح المباشر.','الاستراتيجية (لعب أدوار، تعلم باللعب...)'],
+ [5,'5a','تقرير خطة علاجية','معالجة نقاط الضعف التحصيلي لدى فئة من الطلبة بخطوات إجرائية محددة.','المهارة المستهدفة'],
+ [5,'5b','تقرير برنامج إثرائي','تطوير نقاط القوة لدى الطلبة المتميزين وتنمية مهاراتهم.','محور البرنامج'],
+ [5,'5c','تقرير تغذية راجعة للمتعلمين','تقديم تغذية راجعة سريعة ومحددة تُبرز الإيجابيات وتقترح تحسينات بنّاءة.','أسلوب التغذية الراجعة'],
+ [5,'5d','تقرير تحسّن نتائج الطلبة','توثيق التغيّر في مستوى تحصيل الطلبة قبل التدخل وبعده.','المقارنة (مثال: من ٦٠٪ إلى ٧٢٪)'],
+ [6,'6a','خطة تعلّم (درس أو وحدة)','إعداد خطة تعلّم منظمة بأهداف واضحة تتناسب مع واقع المتعلمين.','الدرس أو الوحدة'],
+ [6,'6b','تقرير تنفيذ نشاط صفي','التخطيط للأنشطة الصفية وتنفيذها بما يحقق الأهداف التعليمية.','الهدف التعليمي'],
+ [6,'6c','تقرير تنفيذ نشاط لاصفي','تنفيذ أنشطة غير صفية تثري التعلم وتنمي مهارات المتعلمين.','مجال النشاط'],
+ [6,'6d','تقرير توزيع المنهج وربطه بالتشخيص','ربط خطة التعلم بتشخيص مستويات المتعلمين وواقعهم.','المادة والفترة'],
+ [7,'7a','تقرير توظيف منصة أو تطبيق تعليمي','توظيف التقنية في دعم التعلم والتفاعل الصفي.','اسم المنصة أو التطبيق'],
+ [7,'7b','تقرير إعداد وسيلة تعليمية','إعداد وسائل تعليمية مناسبة للموقف التعليمي وأنماط المتعلمين.','اسم الوسيلة'],
+ [7,'7c','تقرير استخدام مواد حسّية أو عملية','الموازنة بين الوسائل المحسوسة والمجردة بما يناسب مستوى المتعلمين.','المواد المستخدمة'],
+ [7,'7d','تقرير إنتاج محتوى رقمي','إنتاج محتوى رقمي (فيديو، عرض، اختبار إلكتروني) يدعم تحقيق الأهداف التعليمية.','الأداة المستخدمة'],
+ [8,'8a','تقرير تهيئة ركن أو بيئة تعليمية','تهيئة بيئة تعليمية آمنة ومحفزة تدعم التعلم النشط.','اسم الركن أو المكان'],
+ [8,'8b','تقرير تعزيز الأمان النفسي والاحترام المتبادل','توفير بيئة تحقق الأمان النفسي وتتسم بالاحترام المتبادل بين المتعلمين.','الأسلوب أو البرنامج'],
+ [8,'8c','تقرير إتاحة فرص التعبير والمشاركة','تمكين المتعلمين من التعبير عن أنفسهم ومشاركة أفكارهم مع أقرانهم.','نوع المشاركة'],
+ [8,'8d','تقرير إثارة دافعية المتعلمين','إثارة دافعية المتعلمين من خلال التنويع في أساليب التعلم.','الأسلوب المستخدم'],
+ [9,'9a','تقرير وضع القواعد الصفية','إشراك المتعلمين في وضع القوانين الصفية وتوجيههم إلى تطبيقها.','أبرز القواعد'],
+ [9,'9b','تقرير نظام تعزيز السلوك الإيجابي','تعزيز الانضباط الذاتي وتقليل السلوكيات السلبية.','اسم النظام (نجوم، نقاط...)'],
+ [9,'9c','تقرير معالجة موقف صفي','التعامل مع المواقف الصفية بأسلوب تربوي يراعي الفروق الفردية.','نوع الموقف'],
+ [9,'9d','تقرير تنظيم الطلاب والتفاعل الصفي','تنظيم المتعلمين بما يناسب الموقف المدرسي ويضبط التفاعل بينهم.','نمط التنظيم (مجموعات، أزواج...)'],
+ [10,'10a','تقرير تحليل نتائج اختبار','استخلاص الحقائق والاستنتاجات من نتائج المتعلمين وتحديد نقاط القوة والضعف.','الاختبار أو الفترة'],
+ [10,'10b','تقرير تشخيص المستوى القبلي','تشخيص مستويات المتعلمين قبل بدء التعلم لبناء خطط مناسبة.','الأداة المستخدمة'],
+ [10,'10c','تقرير تصنيف الطلاب وفق مستوياتهم','تصنيف المتعلمين في مستويات لتوجيه الدعم المناسب لكل فئة.','معيار التصنيف'],
+ [10,'10d','تقرير مشاركة نتائج التحليل','إشراك المتعلمين في فهم نتائجهم وتقديم ملاحظات تدعم تطورهم.','الجهة التي شورِكت النتائج معها'],
+ [11,'11a','تقرير تقويم قبلي','التعرّف على مدى استعداد المتعلمين وامتلاكهم الخبرات السابقة.','أداة التقويم'],
+ [11,'11b','تقرير تقويم تكويني','متابعة تقدم التعلم أثناء التعلم وبناء المهارات.','أداة التقويم'],
+ [11,'11c','تقرير تقويم ختامي','قياس مدى تحقق أهداف التعلم في نهاية الوحدة أو الفصل.','أداة التقويم'],
+ [11,'11d','تقرير مهمة أدائية أو مشروع','توظيف مهام أدائية متنوعة تقيس التطبيق العملي للمعرفة.','اسم المهمة']
+].map(([el,id,title,goal,extra])=>({el,id,title,goal,extra}));
+
+const EL = id => ELEMENTS.find(e=>e.id===+id);
+const EV = id => EVS.find(e=>e.id===id);
+
+/* ---------- أدوات ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escBr = s => esc(s).replace(/\n/g,'<br>');
+const nm = n => String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const end = s => String(s||'').trim().replace(/[.،؛:!؟?\s]+$/,'') + '.';
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+function fmtDate(iso){
+  if(!iso) return '';
+  try{
+    const d=new Date(iso+'T12:00:00');
+    const h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d);
+    const g=new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'}).format(d);
+    return h+' الموافق '+g;
+  }catch(e){ return iso; }
+}
+const urlCache = new WeakMap();
+function urlOf(blob){ if(!urlCache.has(blob)) urlCache.set(blob,URL.createObjectURL(blob)); return urlCache.get(blob); }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>t.hidden=true,2600); }
+
+/* ---------- التخزين ---------- */
+const DB = {
+  db:null, ok:true, mem:new Map(),
+  async open(){
+    try{
+      this.db = await new Promise((res,rej)=>{
+        const r = indexedDB.open('sar-wa-shahid',1);
+        r.onupgradeneeded = ()=>r.result.createObjectStore('reports',{keyPath:'id'});
+        r.onsuccess = ()=>res(r.result);
+        r.onerror = ()=>rej(r.error);
+      });
+    }catch(e){ this.ok=false; }
+  },
+  store(mode){ return this.db.transaction('reports',mode).objectStore('reports'); },
+  all(){
+    if(!this.ok) return Promise.resolve([...this.mem.values()]);
+    return new Promise((res,rej)=>{ const q=this.store('readonly').getAll(); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); });
+  },
+  put(o){
+    if(!this.ok){ this.mem.set(o.id,o); return Promise.resolve(); }
+    return new Promise((res,rej)=>{ const q=this.store('readwrite').put(o); q.onsuccess=()=>res(); q.onerror=()=>rej(q.error); });
+  },
+  del(id){
+    if(!this.ok){ this.mem.delete(id); return Promise.resolve(); }
+    return new Promise((res,rej)=>{ const q=this.store('readwrite').delete(id); q.onsuccess=()=>res(); q.onerror=()=>rej(q.error); });
+  }
+};
+const loadProfile = () => { try{ return JSON.parse(localStorage.getItem('sw_profile')||'null'); }catch(e){ return null; } };
+const saveProfile = p => { try{ localStorage.setItem('sw_profile',JSON.stringify(p)); }catch(e){} };
+
+/* ---------- الترخيص ---------- */
+async function sha(s){
+  const b = new TextEncoder().encode(CONFIG.SALT+s);
+  const h = await crypto.subtle.digest('SHA-256',b);
+  return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const normCode = c => String(c||'').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function checkCode(code){
+  try{ const n=normCode(code); return n.length>=8 && CONFIG.HASHES.includes(await sha(n)); }catch(e){ return false; }
+}
+
+/* ---------- التفعيل عبر الإنترنت (Dodo Payments) ---------- */
+const hostOf = u => { try{ return new URL(u).hostname; }catch(e){ return ''; } };
+const licOnline = () => /(^|\.)dodopayments\.com$/i.test(hostOf(CONFIG.PAY_URL));
+const licTest = () => /^test\./i.test(hostOf(CONFIG.PAY_URL));
+function licUrl(op){
+  const mode = licTest() ? 'test' : 'live';
+  return CONFIG.LIC_API ? CONFIG.LIC_API.replace(/\/+$/,'')+'/'+mode+'/'+op : 'https://'+mode+'.dodopayments.com/licenses/'+op;
+}
+function buyUrl(){
+  const u = CONFIG.PAY_URL || '';
+  if(!/^https:\/\//i.test(u)) return '';
+  if(!licOnline()) return u;
+  try{
+    const x = new URL(u);
+    const back = CONFIG.SITE_URL || (/^https?:$/.test(location.protocol) ? location.origin+location.pathname : '');
+    if(back && !x.searchParams.has('redirect_url')) x.searchParams.set('redirect_url',back);
+    return x.toString();
+  }catch(e){ return u; }
+}
+const cleanKey = s => String(s||'').normalize('NFKC').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s​-‏‪-‮⁦-⁩﻿]/g,'');
+const deviceName = () => (IS_IOS?'iPhone/iPad':/Android/i.test(UA)?'Android':/Windows/i.test(UA)?'Windows':/Mac/i.test(UA)?'Mac':'Web')+' · '+(STANDALONE?'app':'browser');
+const LIC2 = 'sw_lic2';
+const getLic2 = () => { try{ const o=JSON.parse(localStorage.getItem(LIC2)||'null'); return o && typeof o.k==='string' && o.k ? o : null; }catch(e){ return null; } };
+const setLic2 = o => { try{ localStorage.setItem(LIC2,JSON.stringify(o)); }catch(e){} };
+const clearLic2 = () => { try{ localStorage.removeItem(LIC2); }catch(e){} };
+async function staticLicensed(){ try{ const c=localStorage.getItem('sw_lic'); return !!c && await checkCode(c); }catch(e){ return false; } }
+async function licPost(op, body){
+  const ctl = new AbortController(); const tm = setTimeout(()=>ctl.abort(), 12000);
+  try{
+    const res = await fetch(licUrl(op),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal,credentials:'omit',cache:'no-store'});
+    let data=null; try{ data=await res.json(); }catch(e){}
+    return {status:res.status, ok:res.ok, data};
+  }catch(e){ return {status:0, ok:false, data:null}; }
+  finally{ clearTimeout(tm); }
+}
+function findInstance(o){ // معرّف الجهاز lki_… في أي موضع من الاستجابة
+  if(typeof o==='string') return /^lki_/.test(o) ? o : '';
+  if(o && typeof o==='object'){ for(const v of Object.values(o)){ const r=findInstance(v); if(r) return r; } }
+  return '';
+}
+async function activateKey(raw){
+  const key = cleanKey(raw);
+  if(key.length<8) return {ok:false,why:'invalid'};
+  if(await checkCode(key)){ try{ localStorage.setItem('sw_lic',normCode(key)); }catch(e){} licensed=true; return {ok:true}; }
+  if(!licOnline()) return {ok:false,why:'invalid'};
+  const cur = getLic2();
+  if(cur && cur.k===key){ licensed=true; return {ok:true}; }
+  const a = await licPost('activate',{license_key:key,name:deviceName()});
+  if(a.status===0) return {ok:false,why:'net'};
+  if(a.ok){
+    const id = findInstance(a.data);
+    if(!id){ const v = await licPost('validate',{license_key:key}); if(!(v.ok && v.data && v.data.valid===true)) return {ok:false,why:v.status===0?'net':'server'}; }
+    setLic2({k:key,i:id,t:Date.now()}); licensed=true; return {ok:true};
+  }
+  return {ok:false,why:a.status===404?'invalid':a.status===403?'inactive':a.status===422?'limit':'server'};
+}
+async function revalidate(){ // مرة كل ٣ أيام على الأكثر، ولا يُسحب الترخيص إلا برفض صريح من الخادم
+  const l = getLic2(); if(!l || !licOnline()) return;
+  if(Date.now()-(l.t||0) < 3*864e5) return;
+  const r = await licPost('validate', l.i ? {license_key:l.k,license_key_instance_id:l.i} : {license_key:l.k});
+  if(r.ok && r.data && r.data.valid===true){ setLic2({...l,t:Date.now()}); return; }
+  const no = (r.ok && r.data && r.data.valid===false) || ((r.status===403||r.status===404) && r.data);
+  if(no){
+    clearLic2();
+    if(licensed && !(await staticLicensed())){ licensed=false; toast('انتهى ترخيص النسخة الكاملة على هذا الجهاز'); if(!/^#new/.test(location.hash)) route(); }
+  }
+}
+
+/* ---------- الحالة ---------- */
+let reports = [], profile = loadProfile(), licensed = false;
+let draft = blankDraft();
+function blankDraft(el=null){ return {id:null,el,ev:null,title:'',date:todayISO(),desc:'',count:'',extra:'',result:'',photos:[],created:null}; }
+const app = $('#app');
+
+/* ---------- أدوات إضافية ---------- */
+const UA = navigator.userAgent || '';
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|TikTok|Bytedance|Snapchat|MicroMessenger|Twitter/i.test(UA);
+const IS_IOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const STANDALONE = (()=>{ try{ return matchMedia('(display-mode: standalone)').matches || navigator.standalone===true; }catch(e){ return false; } })();
+let hideInApp = false;
+const getMade = () => { try{ return +localStorage.getItem('sw_made')||0; }catch(e){ return 0; } };
+const setMade = n => { try{ localStorage.setItem('sw_made',String(n)); }catch(e){} };
+const usedCount = () => Math.max(reports.length, getMade());
+const toLatin = s => String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
+function persistDraft(){
+  try{
+    if(draft.id || !draft.el){ localStorage.removeItem('sw_draft'); return; }
+    const {photos, ...rest} = draft;
+    localStorage.setItem('sw_draft',JSON.stringify(rest));
+  }catch(e){}
+}
+function restoreDraft(){
+  try{ const d=JSON.parse(localStorage.getItem('sw_draft')||'null'); if(d && d.el && !d.id) draft={...blankDraft(),...d,photos:[]}; }catch(e){}
+}
+
+/* ---------- الاقتراح: كلمات مفتاحية لكل نوع شاهد (بدون ذكاء اصطناعي) ---------- */
+const nz = s => String(s||'').toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
+const KW = {
+ '1a':['مناوبة','إشراف','أشرف','طابور','الفسحة','الانصراف','استقبال الطلاب'],
+ '1b':['مبادرة','مهمة إضافية','مهام إضافية','تكليف','لجنة','تطوع'],
+ '1c':['وطني','اليوم الوطني','يوم التأسيس','يوم العلم','الانتماء','الهوية','رؤية 2030','الولاء'],
+ '1d':['الالتزام','الانضباط','المواعيد','الحضور','اللوائح','الأنظمة'],
+ '2a':['ورشة','دورة','تدريبية','مؤتمر','ندوة','برنامج تدريبي','حضرت'],
+ '2b':['درس تطبيقي','زيارة تبادلية','تبادل زيارات','تبادل الخبرات','زيارة زميل','حضور حصة'],
+ '2c':['مجتمع تعلم','مجتمعات التعلم','مجتمع مهني','قروب المعلمات','قروب المعلمين','ملتقى','شبكة مهنية'],
+ '2d':['قدمت ورشة','نفذت ورشة','قدمت دورة','لزميلاتي','لزملائي','للمعلمات','للمعلمين','نقل خبرة'],
+ '3a':['اجتماع','مجلس أولياء','أولياء الأمور','مجلس الآباء'],
+ '3b':['تواصل','اتصال','اتصلت','رسالة','واتساب','مكالمة','إشعار'],
+ '3c':['إشراك','مشاركة الأسرة','متابعة الواجب','دعم الأسرة','ولي الأمر في'],
+ '3d':['توعوي','توعية','نشرة','محاضرة','لقاء الأسرة','إرشاد أسري'],
+ '4a':['تعاوني','تعاون','مجموعات','مجموعة','فريق'],
+ '4b':['تفكير','إبداع','عصف ذهني','حل المشكلات','ابتكار','استقصاء','اكتشاف'],
+ '4c':['فروق فردية','الفروق','مستويات متفاوتة','تمايز','حسب مستوى'],
+ '4d':['تعلم نشط','لعب','ألعاب','لعب أدوار','تمثيل','مسرحية','محطات','قصة','أنشطة حركية'],
+ '5a':['علاجية','علاج','ضعف','متأخرين','تعثر','تقوية','دعم الطالبات','دعم الطلاب'],
+ '5b':['إثرائي','إثراء','متميزين','متميزات','موهوبين','موهبة','متفوقين'],
+ '5c':['تغذية راجعة','ملاحظات للطلاب','تصحيح','تعزيز','توجيه فردي'],
+ '5d':['تحسن','ارتفع','ارتفاع','نتائج','نسبة النجاح','قبل وبعد','مقارنة النتائج'],
+ '6a':['خطة','تحضير','إعداد الدرس','وحدة دراسية','أهداف الدرس','تخطيط'],
+ '6b':['نشاط صفي','أنشطة صفية','نفذت نشاط','نشاط داخل الصف'],
+ '6c':['لاصفي','لا صفي','خارج الصف','رحلة','زيارة ميدانية','معرض','مسابقة','حفل','فعالية','نادي','إذاعة'],
+ '6d':['توزيع المنهج','الخطة الفصلية','الجدول الزمني للمنهج','ربط الخطة'],
+ '7a':['منصة','تطبيق','مدرستي','ليف ورك شيت','كاهوت','kahoot','جوجل','قوقل','نيربود','بادلت','زووم','تيمز','كانفا','canva','ورد وول','wordwall','تقنية','ذكاء اصطناعي','عن بعد','إلكتروني'],
+ '7b':['وسيلة','وسائل','بطاقات','مجسم','لوحة','نموذج','ملصق','مطوية','كروت','صنعت'],
+ '7c':['حسية','عملية','مكعبات','قطع ملونة','أعواد','عملات','محسوس','مجسمات','خرز','معجون','ميزان'],
+ '7d':['فيديو','محتوى رقمي','عرض تقديمي','بوربوينت','باوربوينت','اختبار إلكتروني','إنفوجرافيك','بودكاست'],
+ '8a':['ركن','تهيئة','البيئة الصفية','تزيين','تنظيم الفصل','مصادر التعلم','زاوية','لوحات الفصل','تجهيز الفصل','بيئة تعليمية'],
+ '8b':['الأمان','احترام','تنمر','تقبل','الثقة','نفسي','مشاعر','تعاطف'],
+ '8c':['فرص التعبير','التعبير','مشاركة الطالبات','مشاركة الطلاب','مناقشة','ناقش','حوار','إبداء الرأي'],
+ '8d':['دافعية','تحفيز','حافز','جوائز','تشويق','حماس','مكافأة'],
+ '9a':['قواعد','قوانين','عقد صفي','ميثاق','قانون الفصل','لائحة الفصل'],
+ '9b':['نجوم','نقاط','لوحة الشرف','نظام تعزيز','ملصقات','هدايا','سلوك إيجابي'],
+ '9c':['موقف','مشكلة سلوكية','سلوك','معالجة','حل نزاع','مشاجرة','تأخر','حالة'],
+ '9d':['تنظيم','توزيع الطلاب','مقاعد','جلوس','دوائر','أزواج','زوجي','إدارة الوقت'],
+ '10a':['تحليل','حلل','نتائج الاختبار','إحصاء','إحصائية','رسم بياني','فقرات','نسبة'],
+ '10b':['تشخيص','تشخيصي','مستوى سابق','مهارات سابقة'],
+ '10c':['تصنيف','صنف','فئات','ضعاف','متوسطين'],
+ '10d':['مشاركة النتائج','عرض النتائج','مناقشة النتائج','جلسة نتائج','كشف الدرجات','سجل الدرجات'],
+ '11a':['تقويم قبلي','اختبار قبلي','قبلي','خبرات سابقة'],
+ '11b':['تكويني','اختبار قصير','كويز','quiz','تقويم مستمر','أوراق عمل','بطاقة خروج','تذكرة خروج','ملاحظة'],
+ '11c':['ختامي','اختبار نهائي','نهائي','نهاية الفصل','اختبار الفترة','نهاية الوحدة'],
+ '11d':['مهمة أدائية','أدائية','مشروع','بحث','تقرير الطالب']
+};
+const KWN = Object.fromEntries(Object.entries(KW).map(([k,v])=>[k,v.map(nz).filter(x=>x.length>=3)]));
+function suggest(text){
+  const s=nz(text); if(s.length<4) return [];
+  const out=[];
+  for(const e of EVS){ let sc=0; for(const k of (KWN[e.id]||[])) if(s.includes(k)) sc+=k.length; if(sc) out.push([sc,e]); }
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+}
+
+/* ---------- نص التقرير ---------- */
+function codeOf(r){
+  const same = reports.filter(x=>x.el===r.el).sort((a,b)=>a.created-b.created);
+  return nm(r.el)+'-'+nm(same.findIndex(x=>x.id===r.id)+1);
+}
+function parts(r){
+  const el=EL(r.el), ev=EV(r.ev), f=profile.gender==='f';
+  const tn=f?'المعلمة':'المعلم', v=f?'قامت':'قام', d=fmtDate(r.date);
+  const exec = (`${v} ${tn} ${profile.name||''} بتنفيذ «${r.title}»${d?` بتاريخ ${d}`:''}${r.count?`، وبلغ عدد المستفيدين ${nm(r.count)}`:''}.`).replace(/\s+/g,' ');
+  const rows = [
+    [tn, profile.name||'—'],
+    ['المدرسة', profile.school||'—'],
+    ['المادة والصف', [profile.subject,profile.grade].filter(Boolean).join(' — ')||'—'],
+    ['عنصر التقييم', el.name],
+    ['نوع الشاهد', ev.title],
+    ['تاريخ التنفيذ', d||'—']
+  ];
+  if(r.count) rows.push(['عدد المستفيدين', nm(r.count)]);
+  if(r.extra) rows.push([ev.extra, r.extra]);
+  return {
+    el, ev, tn, rows,
+    goal: ev.goal,
+    exec: exec,
+    lead: 'وفيما يلي الإجراءات المنفذة:',
+    lines: String(r.desc||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(end),
+    result: r.result ? end(r.result) : '',
+    link: `يندرج هذا الشاهد تحت عنصر «${el.name}»، ويُقصد به ${el.def}`
+  };
+}
+function termLine(){ return `العام الدراسي ${profile.year||'١٤٤٨هـ'} — ${profile.term||'الفصل الدراسي الأول'}`; }
+function docHTML(r){
+  const p=parts(r);
+  const ph = r.photos||[];
+  return `<article class="paper sheet">
+  <div class="d-head"><div><div class="d-kicker">تقرير توثيق شاهد أداء وظيفي</div><div class="d-year">${esc(termLine())}</div></div><div class="d-code">شاهد ${codeOf(r)}</div></div>
+  <h1>${esc(r.title)}</h1>
+  <dl class="d-info">${p.rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+  <h2>الهدف من الشاهد</h2><p>${esc(p.goal)}</p>
+  <h2>وصف التنفيذ</h2><p>${esc(p.exec)}</p><p>${esc(p.lead)}</p><ul>${p.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+  ${p.result?`<h2>الأثر والمخرجات</h2><p>${escBr(p.result)}</p>`:''}
+  <h2>ارتباط الشاهد بعنصر التقييم</h2><p>${esc(p.link)}</p>
+  ${ph.length?`<h2>الصور والمرفقات</h2><div class="d-photos ${ph.length===1?'one':''}">${ph.map((b,i)=>`<figure><img src="${urlOf(b)}" alt="صورة ${nm(i+1)} من الشاهد"><figcaption>الصورة ${nm(i+1)}</figcaption></figure>`).join('')}</div>`:''}
+  <div class="d-sign"><div>${esc(p.tn)}: ${esc(profile.name||'')}</div><div>قائد المدرسة</div></div>
+  ${licensed?'':`<div class="d-foot">أُعدّ هذا التقرير بأداة «${CONFIG.APP_NAME}»${CONFIG.SITE_URL?' — '+esc(CONFIG.SITE_URL):''}</div>`}
+</article>`;
+}
+function textOf(r){
+  const p=parts(r);
+  return ['تقرير توثيق شاهد أداء وظيفي — '+r.title, termLine(), '',
+    ...p.rows.map(([k,v])=>k+': '+v), '',
+    'الهدف من الشاهد', p.goal, '', 'وصف التنفيذ', p.exec, p.lead, ...p.lines.map(l=>'- '+l), '',
+    ...(p.result?['الأثر والمخرجات',p.result,'']:[]),
+    'ارتباط الشاهد بعنصر التقييم', p.link].join('\n');
+}
+function coverHTML(){
+  const f=profile.gender==='f';
+  return `<article class="paper sheet"><div class="cover">
+    <div>${esc(termLine())}</div>
+    <h1>ملف توثيق شواهد الأداء الوظيفي</h1><div class="line" style="margin-inline:auto"></div>
+    <dl>
+      <dt>${f?'المعلمة':'المعلم'}</dt><dd>${esc(profile.name||'')}</dd>
+      <dt>المدرسة</dt><dd>${esc(profile.school||'')}</dd>
+      <dt>المادة</dt><dd>${esc(profile.subject||'')}</dd>
+      <dt>الصف</dt><dd>${esc(profile.grade||'')}</dd>
+    </dl></div></article>`;
+}
+function indexHTML(){
+  const body = ELEMENTS.map(e=>{
+    const rs = reports.filter(r=>r.el===e.id).sort((a,b)=>a.created-b.created);
+    return `<tr><td>${nm(e.id)}</td><td>${esc(e.name)}</td><td>${rs.length?rs.map(r=>`${codeOf(r)} ${esc(r.title)}`).join('<br>'):'—'}</td></tr>`;
+  }).join('');
+  return `<article class="paper sheet idx"><h1 style="font-family:var(--font-ui)">فهرس الشواهد</h1>
+  <table><thead><tr><th>م</th><th>عنصر التقييم</th><th>الشواهد</th></tr></thead><tbody>${body}</tbody></table></article>`;
+}
+async function doPrint(html){
+  const root=$('#printRoot'); root.innerHTML=html;
+  await Promise.all([...root.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+  window.print();
+}
+
+/* ---------- الصور ---------- */
+async function shrink(file){
+  let src,w,h;
+  try{ src=await createImageBitmap(file); w=src.width; h=src.height; }
+  catch(e){
+    src=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=URL.createObjectURL(file); });
+    w=src.naturalWidth; h=src.naturalHeight;
+  }
+  const k=Math.min(1,1200/Math.max(w,h));
+  const c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
+  c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  return new Promise(res=>c.toBlob(b=>res(b),'image/jpeg',0.78));
+}
+
+/* ---------- الشاشات ---------- */
+function setTab(name){ document.querySelectorAll('.tab').forEach(t=>t.toggleAttribute('aria-current',t.dataset.tab===name)); document.querySelectorAll('.tab').forEach(t=>{ if(t.dataset.tab===name) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); }); }
+function brandBar(){
+  return `<div class="brand"><b>${CONFIG.APP_NAME}</b><span class="lic ${licensed?'on':''}">${licensed?'النسخة الكاملة':`نسخة مجانية: ${nm(Math.min(usedCount(),CONFIG.FREE_LIMIT))} من ${nm(CONFIG.FREE_LIMIT)}`}</span></div>${notices()}`;
+}
+function renderHome(){
+  setTab('home');
+  const counts = Object.fromEntries(ELEMENTS.map(e=>[e.id,reports.filter(r=>r.el===e.id).length]));
+  const covered = ELEMENTS.filter(e=>counts[e.id]>0).length;
+  const list = [...reports].sort((a,b)=>b.created-a.created);
+  app.innerHTML = `${brandBar()}
+  ${smartBox()}
+  <section class="card">
+    <div class="sumrow"><span class="big">${nm(covered)}</span><span>من ${nm(11)} عنصرًا لديها شاهد</span></div>
+    <div class="seg" aria-hidden="true">${ELEMENTS.map(e=>`<i class="${counts[e.id]>=CONFIG.SUGGESTED?'full':counts[e.id]>0?'on':''}"></i>`).join('')}</div>
+    <div class="note" style="margin:0">المقترح ${nm(CONFIG.SUGGESTED)} شواهد لكل عنصر (اقتراح من الأداة وليس حدًّا رسميًا). الشريط البرتقالي يعني اكتمال المقترح.</div>
+  </section>
+  ${backupNudge()}
+  <h2 class="h" style="margin-top:18px">عناصر التقييم</h2>
+  <p class="sub">اضغط على العنصر لإضافة شاهد جديد له.</p>
+  <div class="stack">${ELEMENTS.map(e=>`<button class="row" data-act="pickEl" data-el="${e.id}">
+    <span class="badge">${nm(e.id)}</span>
+    <span><span class="t">${esc(e.name)}</span><br><span class="m">${counts[e.id]?`${nm(counts[e.id])} شاهد محفوظ`:'لا يوجد شاهد بعد'}</span></span>
+    <span class="dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<counts[e.id]?'on':''}"></i>`).join('')}</span></button>`).join('')}</div>
+  <h2 class="h" style="margin-top:22px">شواهدي</h2>
+  ${list.length?`<div class="stack">${list.map(r=>`<a class="row" style="text-decoration:none" href="#report-${r.id}"><span class="badge" style="font-size:.78rem">${codeOf(r)}</span>
+    <span><span class="t">${esc(r.title)}</span><br><span class="m">${esc(EV(r.ev).title)}</span></span><span class="m">${esc(r.date?new Date(r.date+'T12:00:00').toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'short'}):'')}</span></a>`).join('')}</div>`
+  :`<div class="empty">لا توجد شواهد بعد. اختر عنصرًا من القائمة، واكتب سطرًا عمّا نفّذته، وأضف صورة.</div>`}
+  <div style="margin-top:18px"><button class="btn block" data-act="printAll">تصدير الملف كاملًا بصيغة PDF</button></div>
+  <p class="note">بياناتك محفوظة على هذا الجهاز فقط. أداة مستقلة غير تابعة لوزارة التعليم، والصياغة اجتهاد مبني على الدليل الإرشادي المنشور، والمرجع النهائي تعليمات مدرستك. راجع النص قبل اعتماده.</p>${legalNav()}`;
+}
+function lockedHTML(){
+  return `${brandBar()}<section class="card"><h2 class="h">وصلت إلى حدّ النسخة المجانية</h2>
+  <p class="sub">أنشأت ${nm(CONFIG.FREE_LIMIT)} شواهد. ما زال بإمكانك فتح شواهدك وتعديلها وحفظها PDF. لإضافة المزيد افتح النسخة الكاملة:</p>
+  <ul class="ticks"><li>شواهد بلا حدّ لجميع العناصر الأحد عشر</li><li>تصدير الملف كاملًا بغلاف وفهرس</li><li>بدون سطر التذييل في أسفل التقارير</li></ul>
+  <button class="btn block" data-act="unlock">${esc(CONFIG.PRICE_TEXT)} — فتح النسخة الكاملة</button></section>`;
+}
+function renderNew(){
+  setTab('new');
+  if(!licensed && !draft.id && usedCount()>=CONFIG.FREE_LIMIT){ app.innerHTML=lockedHTML(); return; }
+  if(!draft.el){
+    app.innerHTML = `${brandBar()}${smartBox()}<h2 class="h" style="margin-top:18px">أو اختر عنصر التقييم</h2><p class="sub">الخطوة ١ من ٣</p>
+    <div class="stack">${ELEMENTS.map(e=>`<button class="row" data-act="pickEl" data-el="${e.id}"><span class="badge">${nm(e.id)}</span><span class="t">${esc(e.name)}</span><span></span></button>`).join('')}</div>`;
+    return;
+  }
+  const el=EL(draft.el);
+  if(!draft.ev){
+    app.innerHTML = `${brandBar()}<div class="chip"><span>العنصر: ${esc(el.name)}</span><button data-act="resetEl">تغيير</button></div>
+    <h2 class="h">ما نوع الشاهد؟</h2><p class="sub">الخطوة ٢ من ٣</p>
+    <div class="stack">${EVS.filter(e=>e.el===el.id).map(e=>`<button class="row" data-act="pickEv" data-ev="${e.id}"><span class="badge">${nm(EVS.indexOf(e)+1-EVS.findIndex(x=>x.el===el.id))}</span><span class="t">${esc(e.title)}</span><span></span></button>`).join('')}</div>`;
+    return;
+  }
+  const ev=EV(draft.ev);
+  app.innerHTML = `${brandBar()}<div class="chip"><span>العنصر: ${esc(el.name)}</span>${draft.id?'':'<button data-act="resetEl">تغيير</button>'}</div>
+  <div class="chip"><span>الشاهد: ${esc(ev.title)}</span>${draft.id?'':'<button data-act="resetEv">تغيير</button>'}</div>
+  <h2 class="h">اكتب سطرًا واحدًا</h2><p class="sub">الخطوة ٣ من ٣. اكتب ما نفّذته فعلًا، والأداة تصوغه في تقرير رسمي.</p>
+  <label for="f-title">اسم النشاط <small>(مطلوب)</small></label>
+  <input id="f-title" data-f="title" value="${esc(draft.title)}" placeholder="مثال: درس الكسور بالمجموعات" autocomplete="off">
+  <label for="f-date">تاريخ التنفيذ</label>
+  <input id="f-date" type="date" data-f="date" value="${esc(draft.date)}">
+  <label for="f-desc">ماذا نُفّذ؟ <small>(مطلوب، اكتب كل إجراء في سطر)</small></label>
+  <textarea id="f-desc" data-f="desc" placeholder="مثال:&#10;وُزّع الطلاب إلى أربع مجموعات.&#10;كُلّفت كل مجموعة بحل مسألة على الكسور بقطع ملونة.">${esc(draft.desc)}</textarea>
+  <label for="f-extra">${esc(ev.extra)} <small>(اختياري)</small></label>
+  <input id="f-extra" data-f="extra" value="${esc(draft.extra)}" autocomplete="off">
+  <label for="f-count">عدد المستفيدين <small>(اختياري)</small></label>
+  <input id="f-count" type="text" inputmode="numeric" data-f="count" value="${esc(draft.count)}">
+  <label for="f-result">الأثر أو النتيجة <small>(اختياري، اكتب فقط ما لاحظته فعلًا)</small></label>
+  <textarea id="f-result" data-f="result" placeholder="مثال: ارتفعت مشاركة الطلبة في الحصة">${esc(draft.result)}</textarea>
+  <label for="f-photo">الصور <small>(حتى ٤)</small></label>
+  <input id="f-photo" type="file" accept="image/*" multiple data-act="photos">
+  <div class="thumbs" id="thumbs"></div>
+  <div class="err" id="err" role="alert"></div>
+  <div style="margin-top:10px"><button class="btn block" data-act="saveDraft">حفظ وعرض التقرير</button></div>`;
+  drawThumbs();
+}
+function drawThumbs(){
+  const t=$('#thumbs'); if(!t) return;
+  t.innerHTML = draft.photos.map((b,i)=>`<figure><img src="${urlOf(b)}" alt="صورة ${nm(i+1)}"><button data-act="rmPhoto" data-i="${i}" aria-label="حذف الصورة ${nm(i+1)}">×</button></figure>`).join('');
+}
+function renderReport(id){
+  setTab('home');
+  const r=reports.find(x=>x.id===id);
+  if(!r){ location.hash='#home'; return; }
+  app.innerHTML = `${brandBar()}
+  <div class="btns" style="margin-bottom:12px">
+    <button class="btn" data-act="printOne" data-id="${r.id}">حفظ PDF / طباعة</button>
+    <button class="btn ghost" data-act="copyR" data-id="${r.id}">نسخ النص</button>
+    <button class="btn ghost" data-act="editR" data-id="${r.id}">تعديل</button>
+    <button class="btn danger" data-act="delR" data-id="${r.id}">حذف</button>
+  </div>
+  ${docHTML(r)}
+  <p class="note">${pdfHint()}</p>`;
+}
+function renderProfile(first){
+  setTab('profile');
+  const p=profile||{gender:'m',year:'١٤٤٨هـ',term:'الفصل الدراسي الأول'};
+  app.innerHTML = `${brandBar()}<h2 class="h">${first?'ابدأ ببياناتك':'بياناتي'}</h2>
+  <p class="sub">تظهر هذه البيانات في أعلى كل تقرير. تُحفظ على جهازك فقط.</p>
+  <label for="p-gender">الصفة</label>
+  <select id="p-gender"><option value="m" ${p.gender!=='f'?'selected':''}>معلم</option><option value="f" ${p.gender==='f'?'selected':''}>معلمة</option></select>
+  <label for="p-name">الاسم</label><input id="p-name" value="${esc(p.name||'')}" autocomplete="name">
+  <label for="p-school">المدرسة</label><input id="p-school" value="${esc(p.school||'')}">
+  <label for="p-subject">المادة</label><input id="p-subject" value="${esc(p.subject||'')}">
+  <label for="p-grade">الصف</label><input id="p-grade" value="${esc(p.grade||'')}" placeholder="مثال: الصف الثالث الابتدائي">
+  <label for="p-year">العام الدراسي</label><input id="p-year" value="${esc(p.year||'')}">
+  <label for="p-term">الفصل الدراسي</label>
+  <select id="p-term">${['الفصل الدراسي الأول','الفصل الدراسي الثاني','الفصل الدراسي الثالث'].map(t=>`<option ${p.term===t?'selected':''}>${t}</option>`).join('')}</select>
+  <div class="err" id="err" role="alert"></div>
+  <div style="margin-top:10px"><button class="btn block" data-act="saveProfile">حفظ</button></div>
+  ${licensed?'':`<div style="margin-top:12px"><button class="btn ghost block" data-act="unlock">لدي رمز تفعيل</button></div>`}
+  <h2 class="h" style="margin-top:26px">نسخة احتياطية</h2>
+  <p class="sub">شواهدك وصورك محفوظة على هذا الجهاز فقط. احفظ نسخة في ملفاتك لتستعيدها إذا بدّلت الجوال أو مُسحت بيانات المتصفح.</p>
+  <div class="btns"><button class="btn ghost" data-act="backup">تنزيل نسخة احتياطية</button><button class="btn ghost" data-act="restorePick">استعادة من نسخة</button></div>
+  <input id="restoreFile" type="file" accept=".json,application/json" data-act="restore" hidden>
+  ${DB.ok?'':'<p class="note">التخزين غير متاح في هذا المتصفح (ربما وضع التصفح الخاص)، فلن تبقى الشواهد بعد إغلاق الصفحة.</p>'}`;
+}
+function route(){
+  const h=location.hash.replace('#','');
+  $('#tabs').style.display = profile ? '' : 'none';
+  if(LEGAL_PAGES.includes(h)){ renderLegal(h); window.scrollTo(0,0); return; }
+  if(h!=='new' && draft.id){ draft=blankDraft(); }
+  if(!profile && h!=='profile'){ renderWelcome(); window.scrollTo(0,0); return; }
+  if(h.startsWith('report-')) renderReport(h.slice(7));
+  else if(h==='new') renderNew();
+  else if(h==='profile') renderProfile(!profile);
+  else renderHome();
+  window.scrollTo(0,0);
+}
+
+/* ---------- الترحيب والاقتراح والنسخ الاحتياطي ---------- */
+function pdfHint(){
+  return IS_IOS
+    ? 'على آيفون: اضغط «حفظ PDF / طباعة»، ثم كبّر معاينة الصفحة بإصبعين، ثم زر المشاركة ← «حفظ في الملفات».'
+    : 'على أندرويد: اضغط «حفظ PDF / طباعة» ثم اختر «حفظ كـ PDF» من نافذة الطباعة.';
+}
+function notices(){
+  if(!IN_APP || hideInApp) return '';
+  return `<div class="chip col"><span>أنت تفتح الأداة داخل متصفح تطبيق (تيك توك / فيسبوك...). افتحها في Chrome أو Safari حتى يعمل حفظ PDF وتبقى شواهدك محفوظة.</span><span class="btns" style="gap:4px"><button data-act="copyLink">نسخ الرابط</button><button data-act="hideInApp">تجاهل</button></span></div>`;
+}
+function smartBox(){
+  return `<section class="card"><label for="smart" style="margin-top:0">اكتب سطرًا عمّا فعلته</label>
+  <input id="smart" data-smart="1" placeholder="مثال: نفذت درسًا بالتعلم التعاوني في مجموعات" autocomplete="off">
+  <div id="smartRes" class="stack" style="margin-top:10px"></div></section>`;
+}
+function drawSuggest(text){
+  const box=$('#smartRes'); if(!box) return;
+  const s=suggest(text);
+  if(!s.length){ box.innerHTML = nz(text).length>=6 ? '<div class="note" style="margin:0">لا يوجد اقتراح مناسب. اختر العنصر من القائمة بالأسفل.</div>' : ''; return; }
+  box.innerHTML = '<div class="note" style="margin:0">اضغط الاقتراح المناسب:</div>'+s.map(e=>`<button class="row" data-act="smartPick" data-ev="${e.id}"><span class="badge">${nm(e.el)}</span><span><span class="t">${esc(e.title)}</span><br><span class="m">${esc(EL(e.el).name)}</span></span><span></span></button>`).join('');
+}
+function backupNudge(){
+  if(reports.length<2) return '';
+  let at=0; try{ at=+localStorage.getItem('sw_backup_at')||0; }catch(e){}
+  if(Date.now()-at < 14*864e5) return '';
+  return `<div class="chip" style="margin-top:12px"><span>${IS_IOS&&!STANDALONE?'متصفح آيفون قد يمسح بيانات المواقع غير المستخدمة. ':''}احفظ نسخة احتياطية من شواهدك.</span><button data-act="backup">حفظ نسخة</button></div>`;
+}
+function sampleDoc(){
+  const sp=profile, sr=reports, sl=licensed;
+  profile={gender:'f',name:'سارة العتيبي',school:'مدرسة الأمل الابتدائية',subject:'الرياضيات',grade:'الصف الثالث',year:'١٤٤٨هـ',term:'الفصل الدراسي الأول'};
+  const r={id:'sample',el:4,ev:'4a',title:'درس الكسور بالمجموعات',date:todayISO(),desc:'وُزّعت الطالبات إلى أربع مجموعات متنوعة المستوى.\nكُلّفت كل مجموعة بحل مسألة على الكسور باستخدام قطع ملونة.\nعرضت ممثلة كل مجموعة الحل أمام الصف.',count:'28',extra:'درس مقارنة الكسور',result:'ارتفعت مشاركة الطالبات، وأتمّت أغلب المجموعات المهمة بنجاح.',photos:[],created:1};
+  reports=[r]; licensed=true;
+  try{ return docHTML(r); } finally{ profile=sp; reports=sr; licensed=sl; }
+}
+function renderWelcome(){
+  app.innerHTML = `<div class="brand"><b>${CONFIG.APP_NAME}</b></div>${notices()}
+  <h1 class="h" style="font-size:1.6rem">وثّق شواهد أدائك الوظيفي بسطر وصورة</h1>
+  <p class="sub">اكتب ما نفّذته في سطر، وأضف صورة، واحصل على تقرير شاهد منسّق جاهز للحفظ PDF، مرتّب على عناصر التقييم الأحد عشر.</p>
+  <ol class="steps">
+    <li>اكتب سطرًا عمّا فعلته، مثل «نفذت درسًا بالتعلم التعاوني».</li>
+    <li>تقترح الأداة عنصر التقييم ونوع الشاهد، وتضيف صورك.</li>
+    <li>احفظ التقرير PDF، ثم اجمع الكل في ملف واحد بغلاف وفهرس.</li>
+  </ol>
+  <a class="btn block" href="#profile">ابدأ مجانًا</a>
+  <p class="note">أول ${nm(CONFIG.FREE_LIMIT)} شواهد مجانًا · بلا حساب ولا تنزيل · شواهدك وصورك تبقى على جوالك ولا تُرفع لأي خادم.</p>
+  <h2 class="h" style="margin-top:22px">هكذا يبدو التقرير</h2>
+  <div class="sample-tag">مثال توضيحي</div>
+  ${sampleDoc()}
+  <div style="margin:16px 0"><a class="btn block" href="#profile">ابدأ مجانًا</a></div>
+  ${pricingCard()}
+  <p class="note">أداة مستقلة غير تابعة لوزارة التعليم. الصياغة مبنية على الدليل الإرشادي المنشور، والمرجع النهائي تعليمات مدرستك. راجع النص قبل اعتماده.</p>
+  ${enSummary()}${legalNav()}`;
+}
+const blobToDataURL = b => new Promise((res,rej)=>{ const f=new FileReader(); f.onload=()=>res(f.result); f.onerror=()=>rej(f.error); f.readAsDataURL(b); });
+function dataURLToBlob(u){
+  const i=u.indexOf(','), m=/^data:([^;,]+)/.exec(u.slice(0,i)); const bin=atob(u.slice(i+1)); const a=new Uint8Array(bin.length);
+  for(let k=0;k<bin.length;k++) a[k]=bin.charCodeAt(k);
+  return new Blob([a],{type:(m&&m[1])||'image/jpeg'});
+}
+async function doBackup(){
+  try{
+    const out={app:'sar-wa-shahid',v:1,at:new Date().toISOString(),profile,reports:[]};
+    for(const r of reports) out.reports.push({...r,photos:await Promise.all((r.photos||[]).map(blobToDataURL))});
+    const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='sar-wa-shahid-backup-'+todayISO()+'.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    try{ localStorage.setItem('sw_backup_at',String(Date.now())); }catch(e){}
+    toast('تم تنزيل النسخة الاحتياطية');
+  }catch(e){ toast('تعذّر إنشاء النسخة الاحتياطية'); }
+}
+async function doRestore(file){
+  try{
+    const d=JSON.parse(await file.text());
+    if(!d || d.app!=='sar-wa-shahid' || !Array.isArray(d.reports)) throw new Error('bad');
+    let n=0;
+    for(const r of d.reports){
+      if(!r || !r.id || !EL(r.el) || !EV(r.ev)) continue;
+      const photos=(r.photos||[]).slice(0,4).filter(u=>typeof u==='string' && u.startsWith('data:image/')).map(dataURLToBlob);
+      const rec={id:String(r.id),el:+r.el,ev:r.ev,title:String(r.title||''),date:String(r.date||''),desc:String(r.desc||''),count:String(r.count||''),extra:String(r.extra||''),result:String(r.result||''),photos,created:+r.created||Date.now()};
+      await DB.put(rec);
+      const i=reports.findIndex(x=>x.id===rec.id); if(i>=0) reports[i]=rec; else reports.push(rec);
+      n++;
+    }
+    if(!profile && d.profile && d.profile.name){ profile=d.profile; saveProfile(profile); }
+    setMade(Math.max(getMade(),reports.length));
+    toast(n?`تمت استعادة ${nm(n)} من الشواهد`:'لا توجد شواهد في هذا الملف');
+    if(location.hash==='#profile' && profile) location.hash='#home';
+    route();
+  }catch(e){ toast('هذا الملف ليس نسخة احتياطية صالحة'); }
+}
+
+/* ---------- نافذة التفعيل ---------- */
+const WHY = {
+  invalid:'الرمز غير صحيح. انسخه كاملًا كما وصلك على بريدك الإلكتروني.',
+  inactive:'هذا الرمز غير فعّال (ربما أُعيد المبلغ). إن كان هذا خطأ فتواصل معنا.',
+  limit:'وصل هذا الرمز إلى الحدّ الأقصى من الأجهزة المسموحة. تواصل معنا لنحرّر لك جهازًا.',
+  net:'تعذّر الاتصال بخادم التفعيل. تأكد من الإنترنت وحاول مرة ثانية. (E-NET)',
+  server:'حدث خطأ مؤقت في خادم التفعيل. حاول بعد قليل. (E-SRV)'
+};
+function helpLink(){
+  const u = CONFIG.CONTACT_URL || (CONFIG.SUPPORT_EMAIL ? 'mailto:'+CONFIG.SUPPORT_EMAIL : '');
+  return u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">تواصل معنا</a>` : '';
+}
+function whyHTML(w){
+  const offline = w==='net' && navigator.onLine===false;
+  return esc(offline ? 'لا يوجد اتصال بالإنترنت. اتصل ثم حاول مرة ثانية.' : (WHY[w]||WHY.server)) + helpLink();
+}
+function openUnlock(msg,o={}){
+  const buy = o.paid ? '' : buyUrl(), dodo = licOnline();
+  $('#panel').innerHTML = `<h2 class="h" id="dlgT">${o.paid?'تم الدفع ✓ — بقي التفعيل':'فتح النسخة الكاملة'}</h2>
+  <p class="sub">${msg||(buy?(dodo?'ادفع مرة واحدة ثم يُفعَّل التطبيق تلقائيًا، أو أدخل رمز التفعيل إن كان معك.':'ادفع مرة واحدة، ثم عُد إلى هنا وأدخل رمز التفعيل الذي يصلك بعد الشراء.'):'أدخل رمز التفعيل الذي وصلك بعد الشراء.')}</p>
+  ${buy?`<a class="btn block" data-act="pay" href="${esc(buy)}"${dodo?'':' target="_blank" rel="noopener"'}>ادفع الآن — ${esc(CONFIG.PRICE_TEXT)}</a>
+  <p class="note" style="margin:8px 0 0">${dodo?'تتم عملية الدفع في صفحة آمنة خارج التطبيق (بطاقة فيزا/ماستركارد أو Apple Pay)، وبعدها تعود إلى هنا ويُفعَّل التطبيق تلقائيًا. التطبيق لا يرى بيانات بطاقتك. ':'تتم عملية الدفع في صفحة آمنة خارج التطبيق، والتطبيق لا يرى بيانات بطاقتك. بعد الدفع يصلك رمز التفعيل لتدخله هنا. '}بمتابعتك توافق على <a href="#terms">الشروط</a> و<a href="#refund">سياسة الاسترداد</a>.</p>`:''}
+  <label for="code">${buy?'أو أدخل رمز التفعيل':'رمز التفعيل'}</label><input id="code" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+  <div class="err" id="cerr" role="alert">${o.why?whyHTML(o.why):''}</div>
+  <div class="btns" style="margin-top:8px"><button class="btn" data-act="submitCode">تفعيل</button><button class="btn ghost" data-act="closeOv">إغلاق</button></div>
+  ${CONFIG.CONTACT_URL?`<a class="btn ghost block" style="margin-top:8px" href="${esc(CONFIG.CONTACT_URL)}" target="_blank" rel="noopener">${o.paid?'تحتاج مساعدة؟ راسلنا على واتساب':'تعذّر الدفع بالبطاقة؟ راسلنا على واتساب'}</a>`:''}`;
+  const pn=$('#panel'); pn.setAttribute('role','dialog'); pn.setAttribute('aria-modal','true'); pn.setAttribute('aria-labelledby','dlgT');
+  $('#ov').hidden=false; if(o.prefill) $('#code').value=o.prefill; setTimeout(()=>{ const c=$('#code'); if(c) c.focus(); },50);
+}
+async function handleReturn(){ // عودة الزبون من صفحة الدفع
+  const {key,status} = RETURN;
+  if(!key){
+    if(status==='succeeded'||status==='active') openUnlock('أرسلنا رمز التفعيل إلى بريدك الإلكتروني. الصقه هنا لتفعيل النسخة الكاملة.',{paid:true});
+    else if(status) toast('لم تكتمل عملية الدفع. يمكنك المحاولة مرة أخرى.');
+    return;
+  }
+  const pn=$('#panel');
+  pn.innerHTML = `<h2 class="h" id="dlgT">جارٍ تفعيل النسخة الكاملة…</h2><p class="sub" role="status">لحظات من فضلك.</p>`;
+  pn.setAttribute('role','dialog'); pn.setAttribute('aria-modal','true'); pn.setAttribute('aria-labelledby','dlgT');
+  $('#ov').hidden=false;
+  let r; try{ r=await activateKey(key); }catch(e){ r={ok:false,why:'server'}; }
+  if(r.ok){
+    $('#panel').innerHTML = `<h2 class="h" id="dlgT">تم الدفع وتفعيل النسخة الكاملة ✓</h2><p class="sub">شكرًا لثقتك. احتفظ بالرمز الذي وصلك على بريدك الإلكتروني لاستخدامه على جهاز آخر.</p><button class="btn block" data-act="closeOv">ابدأ</button>`;
+    route();
+  } else openUnlock('تعذّر التفعيل التلقائي. اضغط «تفعيل» لإعادة المحاولة، أو راسلنا وسنفعّله لك.',{prefill:key,why:r.why,paid:true});
+}
+
+/* ---------- الصفحات القانونية: الشروط والخصوصية والاسترداد والدعم ---------- */
+const LEGAL_PAGES = ['terms','privacy','refund','support'];
+const LEGAL_T = {terms:['شروط الاستخدام','Terms of Service'],privacy:['سياسة الخصوصية','Privacy Policy'],refund:['سياسة الاسترداد والإلغاء','Refund and Cancellation Policy'],support:['الدعم والتواصل','Support and Contact']};
+const LEGAL_UPDATED = ['١٩ ديسمبر ٢٠٢٦','19 December 2026'];
+const isPayhip = () => /(^|\.)payhip\.com$/i.test(hostOf(CONFIG.PAY_URL));
+const payProv = () => licOnline() ? 'Dodo Payments' : (isPayhip() ? 'منصة Payhip' : 'منصة الدفع الخارجية');
+const payProvEn = () => licOnline() ? 'Dodo Payments' : (isPayhip() ? 'Payhip' : 'the external payment provider');
+const sellerAr = () => CONFIG.SELLER_NAME ? `تقدّمها ${esc(CONFIG.SELLER_NAME)}. ` : '';
+const sellerEn = () => CONFIG.SELLER_NAME ? `Operated by ${esc(CONFIG.SELLER_NAME)}. ` : '';
+function contactAr(){
+  const p=[];
+  if(CONFIG.SUPPORT_EMAIL) p.push(`البريد الإلكتروني: <a href="mailto:${esc(CONFIG.SUPPORT_EMAIL)}" dir="ltr">${esc(CONFIG.SUPPORT_EMAIL)}</a>`);
+  if(CONFIG.CONTACT_URL) p.push(`واتساب: <a href="${esc(CONFIG.CONTACT_URL)}" target="_blank" rel="noopener">راسلنا</a>`);
+  return p.length ? p.join(' — ') : '<span class="todo">لم يُضبط بريد الدعم بعد (SUPPORT_EMAIL في الإعدادات).</span>';
+}
+function contactEn(){
+  const p=[];
+  if(CONFIG.SUPPORT_EMAIL) p.push(`Email: <a href="mailto:${esc(CONFIG.SUPPORT_EMAIL)}">${esc(CONFIG.SUPPORT_EMAIL)}</a>`);
+  if(CONFIG.CONTACT_URL) p.push(`WhatsApp: <a href="${esc(CONFIG.CONTACT_URL)}" target="_blank" rel="noopener">message us</a>`);
+  return p.length ? p.join(' — ') : '<span class="todo">Support email not configured yet (SUPPORT_EMAIL).</span>';
+}
+const legalNav = () => `<nav class="legalnav" aria-label="الشروط والدعم"><a href="#terms">الشروط</a><a href="#privacy">الخصوصية</a><a href="#refund">الاسترداد</a><a href="#support">الدعم</a></nav>`;
+const LEGAL = {
+  terms: () => ({
+    ar:`<p>${sellerAr()}آخر تحديث: ${LEGAL_UPDATED[0]}.</p>
+    <h2>١. ما هي الأداة</h2>
+    <p>«${esc(CONFIG.APP_NAME)}» أداة ويب تحوّل ما تكتبه من وصف قصير وما تضيفه من صور إلى تقرير شاهد أداء وظيفي منسّق، قابل للحفظ بصيغة PDF، ومرتّب على عناصر التقييم الأحد عشر. لا تستخدم الأداة الذكاء الاصطناعي ولا تكتب المحتوى نيابة عنك. وهي أداة مستقلة غير تابعة لوزارة التعليم ولا لأي جهة حكومية، ولا نضمن قبول أي شاهد ولا نتيجة تقييم بعينها.</p>
+    <h2>٢. الأسعار والنسخ</h2>
+    <ul><li><b>مجانًا:</b> أول ${nm(CONFIG.FREE_LIMIT)} شواهد.</li><li><b>النسخة الكاملة:</b> ${esc(CONFIG.PRICE_TEXT)}، بلا اشتراك ولا تجديد تلقائي: شواهد بلا حدّ، وتصدير الملف كاملًا بغلاف وفهرس، وبدون سطر التذييل.</li></ul>
+    <p>قد تُضاف ضرائب أو رسوم بحسب بلدك، وتظهر قيمتها النهائية في صفحة الدفع قبل التأكيد.</p>
+    <h2>٣. التسليم</h2>
+    <p>${licOnline()?'بعد إتمام الدفع يصلك رمز تفعيل على بريدك الإلكتروني، ويُفعَّل التطبيق تلقائيًا عند عودتك من صفحة الدفع أو بإدخال الرمز يدويًا.':'بعد إتمام الدفع يصلك رمز تفعيل من منصة الدفع، وتفتح به النسخة الكاملة بإدخاله في التطبيق (من «بياناتي» ← «لدي رمز تفعيل»). لا يُفعَّل التطبيق تلقائيًا.'} التسليم رقمي وفوري، ولا يوجد شحن.</p>
+    <h2>٤. الترخيص</h2>
+    <p>${licOnline()?'الرمز رخصة شخصية لمستخدم واحد، غير قابلة للنقل أو إعادة البيع أو المشاركة، ويعمل على عدد محدود من الأجهزة. يحق لنا إيقاف أي رمز يُستخدم بما يخالف ذلك.':'الرمز رخصة شخصية لمستخدم واحد، تستخدمها على أجهزتك الشخصية، وهي غير قابلة للنقل أو إعادة البيع أو المشاركة. يحق لنا اعتبار أي رمز يُستخدم بما يخالف ذلك ملغى.'}</p>
+    <h2>٥. مسؤوليتك عن المحتوى</h2>
+    <p>أنت المسؤول عن صحة ما تكتبه وعن حقك في استخدام الصور التي تضيفها. لا تضف صورًا تُظهر وجوه الطلبة أو بياناتهم الشخصية إلا وفق تعليمات مدرستك وجهتك التعليمية وبعد الحصول على الإذن اللازم. وراجع كل تقرير قبل اعتماده.</p>
+    <h2>٦. حفظ البيانات</h2>
+    <p>تُحفظ شواهدك داخل متصفحك على جهازك فقط، وقد تُفقد إذا مُسحت بيانات الموقع أو تغيّر الجهاز. احتفظ بنسخة احتياطية بانتظام (من «بياناتي» ← «تنزيل نسخة احتياطية»)، فنحن لا نملك نسخة من بياناتك ولا نستطيع استرجاعها.</p>
+    <h2>٧. حدود المسؤولية</h2>
+    <p>تُقدَّم الأداة «كما هي». ولا نتحمل أي خسائر غير مباشرة ناتجة عن استخدامها أو عن تعذّر استخدامها، إلا بقدر ما يوجبه القانون. تتم عملية الدفع عبر ${payProv()} وتخضع لشروطها فيما يخص الدفع.</p>
+    <h2>٨. التعديل والتواصل</h2>
+    <p>قد نحدّث هذه الشروط، ويسري التحديث من تاريخ نشره في هذه الصفحة. للتواصل: ${contactAr()}</p>`,
+    en:`<p>${sellerEn()}Last updated: ${LEGAL_UPDATED[1]}.</p>
+    <ul>
+    <li><b>What it is.</b> "Sitr wa Shahid" is a browser-based tool that formats a teacher's own short descriptions and photos into printable performance-evidence reports (PDF), organised by the eleven evaluation elements. It does not use AI. It is independent of, and not endorsed by, the Saudi Ministry of Education, and we do not guarantee that any report will be accepted or affect an evaluation outcome.</li>
+    <li><b>Pricing.</b> Free for the first ${CONFIG.FREE_LIMIT} reports. Full version: ${esc(CONFIG.PRICE_EN)}, a one-time payment with no subscription or auto-renewal. Taxes or fees, if any, are shown at checkout before you confirm.</li>
+    <li><b>Delivery.</b> ${licOnline()?'A license key is emailed after payment, and the app unlocks automatically when you return from checkout (or you can paste the key).':'A license key is provided by the payment platform after payment; you unlock the full version by entering it in the app ("My details" → "I have an activation code"). The app does not unlock by itself.'} Delivery is digital and instant; nothing is shipped.</li>
+    <li><b>License.</b> ${licOnline()?'Personal and non-transferable, not for resale or sharing, valid on a limited number of devices. We may disable keys used in breach of this.':'Personal and non-transferable, for use on your own devices, not for resale or sharing. We may treat any key used in breach of this as cancelled.'}</li>
+    <li><b>Your content.</b> You are responsible for what you write and for having the right to use the photos you add. Do not add students' faces or personal data without the permission your school and authorities require.</li>
+    <li><b>Your data.</b> Reports are stored only in your browser on your device and can be lost if site data is cleared. Keep your own backups; we have no copy.</li>
+    <li><b>Liability.</b> The tool is provided "as is"; to the extent permitted by law we are not liable for indirect losses. Payments are processed by ${payProvEn()} under its own terms.</li>
+    <li><b>Changes and contact.</b> We may update these terms; changes apply from the date posted here. ${contactEn()}</li>
+    </ul>`}),
+  privacy: () => ({
+    ar:`<p>${sellerAr()}آخر تحديث: ${LEGAL_UPDATED[0]}.</p>
+    <h2>بياناتك على جهازك</h2>
+    <p>لا يوجد في التطبيق حسابات ولا خادم يخزّن بياناتك. ما تكتبه في «بياناتي» وما تدخله من أوصاف وصور يُحفظ داخل متصفحك على جهازك فقط (IndexedDB وlocalStorage)، ولا يُرسل إلينا ولا إلى أي جهة. لا يستخدم التطبيق ملفات تعريف الارتباط (Cookies) ولا أدوات تحليلات ولا إعلانات.</p>
+    <h2>الدفع والتفعيل</h2>
+    <p>تتم عملية الشراء على صفحة دفع خارجية تديرها ${payProv()}؛ ${licOnline()?'هي التي تستلم':'هي ومزوّد الدفع التابع لها يستلمان'} بيانات بطاقتك ولا نراها نحن. قد تصلنا منها بيانات الشراء الضرورية (الاسم والبريد الإلكتروني ورقم العملية) لأغراض الدعم والاسترداد فقط. ${licOnline()?'وعند تفعيل الرمز يرسل التطبيق رمز التفعيل واسمًا عامًّا للجهاز (مثل «Android · browser») إلى خدمة التراخيص للتحقق منه، دون أي شواهد أو صور.':'أما التحقق من رمز التفعيل فيتم داخل التطبيق على جهازك، ولا يُرسَل الرمز إلينا ولا إلى أي خادم.'}</p>
+    <h2>خدمات خارجية</h2>
+    <p>تُحمَّل الخطوط من Google Fonts، وقد يستلم مزوّدها عنوان IP ونوع المتصفح. وقد يحتفظ مزوّد استضافة الموقع بسجلات تقنية قياسية للزيارات.</p>
+    <h2>تحكّمك ببياناتك</h2>
+    <p>يمكنك حذف أي شاهد من داخل التطبيق، أو مسح كل بيانات الموقع من إعدادات المتصفح. النسخ الاحتياطية التي تنزّلها تبقى عندك وحدك. لأي استفسار عن الخصوصية: ${contactAr()}</p>`,
+    en:`<p>${sellerEn()}Last updated: ${LEGAL_UPDATED[1]}.</p>
+    <ul>
+    <li><b>Your data stays on your device.</b> There are no accounts and no server storing your content. Your profile, descriptions and photos are saved in your browser (IndexedDB / localStorage) on your device only and are never sent to us. The app uses no cookies, analytics or ads.</li>
+    <li><b>Payment and activation.</b> Purchases are made on an external checkout page run by ${payProvEn()}, ${licOnline()?'which receives':'which, together with its payment provider, receives'} your card details; we never see them. We may receive basic purchase data (name, email, order id) for support and refunds only. ${licOnline()?'When you activate a key, the app sends the key and a generic device label (for example "Android · browser") to the license service to verify it, and never your reports or photos.':'Your activation key is checked inside the app, on your device; the key is not sent to us or to any server.'}</li>
+    <li><b>Third parties.</b> Fonts load from Google Fonts, which may receive your IP address and browser type. The site host may keep standard technical logs.</li>
+    <li><b>Your control.</b> Delete reports inside the app or clear site data in your browser. Backups you download stay with you. Privacy questions: ${contactEn()}</li>
+    </ul>`}),
+  refund: () => ({
+    ar:`<p>${sellerAr()}آخر تحديث: ${LEGAL_UPDATED[0]}.</p>
+    <h2>لا اشتراك ولا تجديد</h2>
+    <p>«${esc(CONFIG.APP_NAME)}» منتج رقمي يُشترى بدفعة واحدة، ولا يوجد اشتراك أو تجديد تلقائي، فلا يوجد ما يلزم إلغاؤه.</p>
+    <h2>الاسترداد</h2>
+    <ul>
+    <li>يمكنك طلب استرداد كامل المبلغ خلال ${nm(CONFIG.REFUND_DAYS)} أيام من تاريخ الشراء.</li>
+    <li>أرسل طلبك إلى الدعم مع البريد الإلكتروني الذي استخدمته في الشراء، ويُفضَّل ذكر السبب لنحسّن الأداة.</li>
+    <li>${licOnline()?'بعد الاسترداد يُعطَّل رمز التفعيل، وتبقى شواهدك المحفوظة على جهازك لكن تعود حدود النسخة المجانية.':'بعد الاسترداد يُلغى رمز التفعيل ولا يحق لك الاستمرار في استخدام النسخة الكاملة، وتبقى شواهدك المحفوظة على جهازك.'}</li>
+    <li>يُعاد المبلغ إلى وسيلة الدفع الأصلية${licOnline()?` عبر ${payProv()}`:''}، وقد يستغرق ظهوره في حسابك بضعة أيام بحسب البنك.</li>
+    </ul>
+    <h2>إذا واجهت مشكلة</h2>
+    <p>قبل طلب الاسترداد أو فتح نزاع لدى البنك، راسلنا أولًا وسنحاول حل المشكلة بسرعة: ${contactAr()}</p>`,
+    en:`<p>${sellerEn()}Last updated: ${LEGAL_UPDATED[1]}.</p>
+    <ul>
+    <li><b>No subscription.</b> This is a one-time digital purchase with no recurring billing, so there is nothing to cancel.</li>
+    <li><b>Refunds.</b> You may request a full refund within ${CONFIG.REFUND_DAYS} days of purchase. Email support from the address used at checkout (a reason helps us improve the tool).</li>
+    <li>${licOnline()?'After a refund the license key is disabled; your saved reports stay on your device but free-version limits apply again.':'After a refund the license key is cancelled and you may no longer use the full version; your saved reports stay on your device.'}</li>
+    <li>Refunds go back to the original payment method${licOnline()?` via ${payProvEn()}`:''}; your bank may take a few days to show it.</li>
+    <li><b>Problems?</b> Please contact us before opening a dispute with your bank. ${contactEn()}</li>
+    </ul>`}),
+  support: () => ({
+    ar:`<p>${sellerAr()}نرد عادةً خلال يومي عمل. اذكر في رسالتك نوع جهازك والمتصفح، وبريد الشراء إن كانت المشكلة تخص الدفع أو التفعيل.</p>
+    <ul><li>${contactAr()}</li></ul>
+    <h2>أسئلة شائعة</h2>
+    <dl>
+    <dt>دفعت ولم يُفعَّل التطبيق؟</dt><dd>${licOnline()?'ابحث في بريدك (وفي الرسائل غير المرغوبة) عن رسالة رمز التفعيل':'التطبيق لا يُفعَّل تلقائيًا بعد الدفع. ابحث عن رمز التفعيل في صفحة طلبك على منصة الدفع وفي بريدك (وفي الرسائل غير المرغوبة)'}، ثم افتح «بياناتي» واضغط «لدي رمز تفعيل» والصقه. وإن لم ينجح فراسلنا.</dd>
+    <dt>بدّلت جوالي؟</dt><dd>أدخل الرمز نفسه في الجهاز الجديد${licOnline()?' (يعمل على عدد محدود من الأجهزة)':''}. ولنقل شواهدك: من «بياناتي» نزّل نسخة احتياطية ثم استعدها على الجهاز الجديد.</dd>
+    <dt>اختفت شواهدي؟</dt><dd>تُحفظ الشواهد داخل المتصفح وقد تُمسح عند مسح بيانات الموقع. استعدها من آخر نسخة احتياطية عندك عبر «استعادة من نسخة».</dd>
+    <dt>كيف أحفظ التقرير PDF؟</dt><dd>افتح التقرير واضغط «حفظ PDF / طباعة» ثم اختر «حفظ كـ PDF». على آيفون كبّر معاينة الصفحة بإصبعين ثم زر المشاركة ← «حفظ في الملفات».</dd>
+    </dl>`,
+    en:`<p>${sellerEn()}We usually reply within two working days. Please include your device and browser, and the purchase email if it concerns payment or activation.</p>
+    <ul>
+    <li>${contactEn()}</li>
+    <li><b>Paid but not unlocked?</b> ${licOnline()?'Find the license-key email (check spam)':'The app does not unlock by itself after payment. Find the license key on your order page at the payment platform and in your purchase email (check spam)'}, open "My details" and tap "I have an activation code", then paste it. If it still fails, contact us.</li>
+    <li><b>New phone?</b> Enter the same key on the new device${licOnline()?' (limited number of devices)':''}. To move your reports, download a backup from "My details" and restore it on the new device.</li>
+    <li><b>Reports missing?</b> They live in your browser and are lost if site data is cleared; restore from your latest backup.</li>
+    </ul>`})
+};
+function renderLegal(k){
+  setTab('');
+  const [tAr,tEn] = LEGAL_T[k], L = LEGAL[k]();
+  app.innerHTML = `<a class="back" href="#home">‹ العودة إلى التطبيق</a>
+  <article class="legal"><h1 class="h">${tAr}</h1>${L.ar}
+  <section class="en" lang="en" dir="ltr"><h2 class="h">${tEn}</h2>${L.en}</section></article>${legalNav()}`;
+}
+const pricingCard = () => `<section class="card" id="pricing"><h2 class="h">الأسعار</h2>
+  <ul class="ticks"><li><b>مجانًا:</b> أول ${nm(CONFIG.FREE_LIMIT)} شواهد.</li><li><b>النسخة الكاملة:</b> ${esc(CONFIG.PRICE_TEXT)} — بلا اشتراك ولا تجديد تلقائي. شواهد بلا حدّ، وتصدير الملف كاملًا بغلاف وفهرس، وبدون سطر التذييل.</li></ul>
+  <p class="note" style="margin:0">استرداد المبلغ خلال ${nm(CONFIG.REFUND_DAYS)} أيام. <a href="#refund">التفاصيل</a></p></section>`;
+const enSummary = () => `<details class="en-sum"><summary>English summary</summary><div lang="en" dir="ltr">
+  <p><b>Sitr wa Shahid</b> ("Line and Evidence") is a browser-based tool for Saudi teachers. The teacher writes one line about an activity and adds photos; the tool formats a printable PDF evidence report mapped to the 11 performance-evaluation elements. It does not use AI, needs no account, and keeps all data on the user's own device.</p>
+  <p><b>Pricing:</b> free for the first ${CONFIG.FREE_LIMIT} reports; the full version is ${esc(CONFIG.PRICE_EN)}, with no subscription. <b>Delivery:</b> ${licOnline()?'a license key is emailed after payment and unlocks the app.':'a license key is provided after payment; enter it in the app to unlock the full version.'} Independent tool, not affiliated with the Ministry of Education.</p>
+  <p><a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#refund">Refund policy</a> · <a href="#support">Support</a></p></div></details>`;
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('input',e=>{
+  const t=e.target; if(!t.dataset) return;
+  if(t.dataset.smart){ drawSuggest(t.value); return; }
+  const f=t.dataset.f; if(!f) return;
+  if(f==='count'){ const v=toLatin(t.value); if(v!==t.value) t.value=v; draft.count=v; }
+  else draft[f]=t.value;
+  persistDraft();
+});
+document.addEventListener('change',async e=>{
+  if(e.target.dataset.act==='restore'){ const f=e.target.files[0]; e.target.value=''; if(f) await doRestore(f); return; }
+  if(e.target.dataset.act!=='photos') return;
+  const files=[...e.target.files]; e.target.value='';
+  for(const file of files){
+    if(draft.photos.length>=4){ toast('الحد الأقصى ٤ صور'); break; }
+    try{ draft.photos.push(await shrink(file)); }catch(err){ toast('تعذّر قراءة إحدى الصور'); }
+  }
+  drawThumbs();
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]'); if(!b||b.tagName==='INPUT') return;
+  const a=b.dataset.act, id=b.dataset.id;
+  if(a==='pickEl'){ draft=blankDraft(+b.dataset.el); persistDraft(); location.hash='#new'; if(location.hash==='#new') renderNew(); }
+  else if(a==='pickEv'){ draft.ev=b.dataset.ev; persistDraft(); renderNew(); window.scrollTo(0,0); }
+  else if(a==='resetEl'){ draft=blankDraft(); persistDraft(); renderNew(); }
+  else if(a==='resetEv'){ draft.ev=null; persistDraft(); renderNew(); }
+  else if(a==='smartPick'){
+    const line=(($('#smart')||{}).value||'').trim();
+    draft=blankDraft(EV(b.dataset.ev).el); draft.ev=b.dataset.ev; draft.desc=line; persistDraft();
+    location.hash='#new'; if(location.hash==='#new') renderNew();
+  }
+  else if(a==='backup'){ await doBackup(); if(!location.hash || location.hash==='#home') route(); }
+  else if(a==='restorePick'){ $('#restoreFile').click(); }
+  else if(a==='copyLink'){ try{ await navigator.clipboard.writeText(location.href.split('#')[0]); toast('تم نسخ الرابط'); }catch(err){ toast('انسخ الرابط من شريط العنوان'); } }
+  else if(a==='hideInApp'){ hideInApp=true; route(); }
+  else if(a==='rmPhoto'){ draft.photos.splice(+b.dataset.i,1); drawThumbs(); }
+  else if(a==='saveDraft'){
+    const err=$('#err');
+    if(!draft.title.trim()){ err.textContent='اكتب اسم النشاط.'; $('#f-title').focus(); return; }
+    if(!draft.desc.trim()){ err.textContent='اكتب سطرًا عمّا نفّذته.'; $('#f-desc').focus(); return; }
+    const isNew=!draft.id;
+    const r={...draft,title:draft.title.trim(),desc:draft.desc.trim(),created:draft.created||Date.now(),id:draft.id||uid()};
+    await DB.put(r);
+    const i=reports.findIndex(x=>x.id===r.id); if(i>=0) reports[i]=r; else reports.push(r);
+    if(isNew) setMade(Math.max(getMade(),reports.length-1)+1);
+    draft=blankDraft(); persistDraft(); location.hash='#report-'+r.id;
+  }
+  else if(a==='printOne'){ doPrint(docHTML(reports.find(x=>x.id===id))); }
+  else if(a==='printAll'){
+    if(!licensed){ openUnlock('تصدير الملف كاملًا بغلاف وفهرس متاح في النسخة الكاملة.'); return; }
+    if(!reports.length){ toast('أضف شاهدًا واحدًا على الأقل'); return; }
+    const order=[...reports].sort((x,y)=>x.el-y.el||x.created-y.created);
+    doPrint(coverHTML()+indexHTML()+order.map(docHTML).join(''));
+  }
+  else if(a==='copyR'){
+    const t=textOf(reports.find(x=>x.id===id));
+    try{ await navigator.clipboard.writeText(t); toast('تم نسخ النص'); }catch(err){ toast('تعذّر النسخ، حدّد النص يدويًا'); }
+  }
+  else if(a==='editR'){ draft={...reports.find(x=>x.id===id),photos:[...reports.find(x=>x.id===id).photos||[]]}; location.hash='#new'; if(location.hash==='#new') renderNew(); }
+  else if(a==='delR'){
+    if(b.dataset.arm!=='1'){ b.dataset.arm='1'; b.textContent='اضغط مرة أخرى للتأكيد'; setTimeout(()=>{ b.dataset.arm='0'; b.textContent='حذف'; },3500); return; }
+    await DB.del(id); reports=reports.filter(x=>x.id!==id); toast('تم الحذف'); location.hash='#home';
+  }
+  else if(a==='saveProfile'){
+    const p={gender:$('#p-gender').value,name:$('#p-name').value.trim(),school:$('#p-school').value.trim(),subject:$('#p-subject').value.trim(),grade:$('#p-grade').value.trim(),year:$('#p-year').value.trim()||'١٤٤٨هـ',term:$('#p-term').value};
+    if(!p.name){ $('#err').textContent='اكتب اسمك.'; $('#p-name').focus(); return; }
+    profile=p; saveProfile(p); toast('تم الحفظ'); location.hash='#home';
+  }
+  else if(a==='pay'){ persistDraft(); }
+  else if(a==='unlock'){ openUnlock(); }
+  else if(a==='closeOv'){ $('#ov').hidden=true; }
+  else if(a==='submitCode'){
+    const inp=$('#code'), out=$('#cerr'); if(!inp||!out) return;
+    out.textContent=''; b.disabled=true; const t0=b.textContent; b.textContent='جارٍ التحقق…';
+    let r; try{ r=await activateKey(inp.value); }catch(err){ r={ok:false,why:'server'}; }
+    b.disabled=false; b.textContent=t0;
+    if(r.ok){ $('#ov').hidden=true; toast('تم تفعيل النسخة الكاملة'); route(); }
+    else{ const o2=$('#cerr'); if(o2) o2.innerHTML=whyHTML(r.why); }
+  }
+});
+window.addEventListener('hashchange',()=>{ $('#ov').hidden=true; route(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('#ov').hidden=true; });
+$('#ov').addEventListener('click',e=>{ if(e.target.id==='ov') $('#ov').hidden=true; });
+
+/* ---------- التشغيل ---------- */
+(async function boot(){
+  await DB.open();
+  try{ reports=await DB.all(); }catch(e){ reports=[]; }
+  if(getMade()<reports.length) setMade(reports.length);
+  try{ const c=localStorage.getItem('sw_lic'); if(c) licensed=await checkCode(c); }catch(e){}
+  if(!licensed && getLic2()) licensed=true;
+  restoreDraft();
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  route();
+  if(RETURN) await handleReturn(); else revalidate().catch(()=>{});
+})();
+</script>
+</body>
+</html>
