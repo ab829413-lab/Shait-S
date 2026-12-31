@@ -193,16 +193,18 @@ const RETURN = (()=>{
   return r;
 })();
 /* ---------- إعدادات البائع ---------- */
+// عرض الإطلاق ينتهي تلقائيًا بنهاية ١١ فبراير ٢٠٢٧ بتوقيت السعودية. في ١٢ فبراير غيّر سعر المنتج في Payhip إلى ٩.
+const LAUNCH = Date.now() < Date.parse('2027-02-12T00:00:00+03:00');
 const CONFIG = {
   APP_NAME: 'سطر وشاهد',
   FREE_LIMIT: 3,                       // عدد الشواهد المجانية
   PAY_URL: 'https://payhip.com/b/WsqY3',                        // رابط الدفع: الصق رابط الدفع الثابت من لوحة Dodo كما هو (أو رابط Payhip)
-  PRICE_TEXT: '٩ دولارات، دفعة واحدة', // غيّره كما تريد
+  PRICE_TEXT: LAUNCH ? '٥ دولارات بدل ٩ حتى ١١ فبراير، دفعة واحدة' : '٩ دولارات، دفعة واحدة', // غيّره كما تريد
   SITE_URL: '',                        // رابط موقعك بعد النشر (https://...): يعود إليه الزبون بعد الدفع ويظهر أسفل التقارير المجانية
   SUPPORT_EMAIL: 'rankliftaudits@gmail.com',                   // بريد الدعم: مطلوب لقبول حسابك في Dodo ويظهر في صفحة الدعم
   CONTACT_URL: '',                     // رابط واتساب اختياري، مثل https://wa.me/9627XXXXXXXX
   SELLER_NAME: '',                     // اسمك أو اسم نشاطك (اختياري) يظهر في الشروط
-  PRICE_EN: 'US$9, one-time payment',  // السعر بالإنجليزية (للمراجعين وصفحات الشروط)
+  PRICE_EN: LAUNCH ? 'US$5 launch price until 11 February 2027 (US$9 after that)' : 'US$9, one-time payment',  // السعر بالإنجليزية (للمراجعين وصفحات الشروط)
   REFUND_DAYS: 7,                      // مدة الاسترداد بالأيام
   LIC_API: '',                         // اتركه فارغًا. ضع رابط Worker فقط إذا ظهر الخطأ E-NET رغم أن الإنترنت يعمل
   SALT: 'sw1:',
@@ -852,7 +854,7 @@ async function handleReturn(){ // عودة الزبون من صفحة الدفع
 /* ---------- الصفحات القانونية: الشروط والخصوصية والاسترداد والدعم ---------- */
 const LEGAL_PAGES = ['terms','privacy','refund','support'];
 const LEGAL_T = {terms:['شروط الاستخدام','Terms of Service'],privacy:['سياسة الخصوصية','Privacy Policy'],refund:['سياسة الاسترداد والإلغاء','Refund and Cancellation Policy'],support:['الدعم والتواصل','Support and Contact']};
-const LEGAL_UPDATED = ['١٩ ديسمبر ٢٠٢٦','19 December 2026'];
+const LEGAL_UPDATED = ['٣١ ديسمبر ٢٠٢٦','31 December 2026'];
 const isPayhip = () => /(^|\.)payhip\.com$/i.test(hostOf(CONFIG.PAY_URL));
 const payProv = () => licOnline() ? 'Dodo Payments' : (isPayhip() ? 'منصة Payhip' : 'منصة الدفع الخارجية');
 const payProvEn = () => licOnline() ? 'Dodo Payments' : (isPayhip() ? 'Payhip' : 'the external payment provider');
@@ -905,7 +907,8 @@ const LEGAL = {
   privacy: () => ({
     ar:`<p>${sellerAr()}آخر تحديث: ${LEGAL_UPDATED[0]}.</p>
     <h2>بياناتك على جهازك</h2>
-    <p>لا يوجد في التطبيق حسابات ولا خادم يخزّن بياناتك. ما تكتبه في «بياناتي» وما تدخله من أوصاف وصور يُحفظ داخل متصفحك على جهازك فقط (IndexedDB وlocalStorage)، ولا يُرسل إلينا ولا إلى أي جهة. لا يستخدم التطبيق ملفات تعريف الارتباط (Cookies) ولا أدوات تحليلات ولا إعلانات.</p>
+    <p>لا يوجد في التطبيق حسابات ولا خادم يخزّن بياناتك. ما تكتبه في «بياناتي» وما تدخله من أوصاف وصور يُحفظ داخل متصفحك على جهازك فقط (IndexedDB وlocalStorage)، ولا يُرسل إلينا ولا إلى أي جهة. لا يستخدم التطبيق ملفات تعريف الارتباط (Cookies) ولا إعلانات.</p>
+    <p>نستخدم عدّاد زيارات من Cloudflare يسجّل فتح الصفحة، والموقع الذي جئت منه، والبلد، ونوع الجهاز والمتصفح، وسرعة التحميل. لا يصل إليه ما تكتبه ولا صورك.</p>
     <h2>الدفع والتفعيل</h2>
     <p>تتم عملية الشراء على صفحة دفع خارجية تديرها ${payProv()}؛ ${licOnline()?'هي التي تستلم':'هي ومزوّد الدفع التابع لها يستلمان'} بيانات بطاقتك ولا نراها نحن. قد تصلنا منها بيانات الشراء الضرورية (الاسم والبريد الإلكتروني ورقم العملية) لأغراض الدعم والاسترداد فقط. ${licOnline()?'وعند تفعيل الرمز يرسل التطبيق رمز التفعيل واسمًا عامًّا للجهاز (مثل «Android · browser») إلى خدمة التراخيص للتحقق منه، دون أي شواهد أو صور.':'أما التحقق من رمز التفعيل فيتم داخل التطبيق على جهازك، ولا يُرسَل الرمز إلينا ولا إلى أي خادم.'}</p>
     <h2>خدمات خارجية</h2>
@@ -914,7 +917,7 @@ const LEGAL = {
     <p>يمكنك حذف أي شاهد من داخل التطبيق، أو مسح كل بيانات الموقع من إعدادات المتصفح. النسخ الاحتياطية التي تنزّلها تبقى عندك وحدك. لأي استفسار عن الخصوصية: ${contactAr()}</p>`,
     en:`<p>${sellerEn()}Last updated: ${LEGAL_UPDATED[1]}.</p>
     <ul>
-    <li><b>Your data stays on your device.</b> There are no accounts and no server storing your content. Your profile, descriptions and photos are saved in your browser (IndexedDB / localStorage) on your device only and are never sent to us. The app uses no cookies, analytics or ads.</li>
+    <li><b>Your data stays on your device.</b> There are no accounts and no server storing your content. Your profile, descriptions and photos are saved in your browser (IndexedDB / localStorage) on your device only and are never sent to us. The app uses no cookies or ads. A Cloudflare visit counter records page views, the referring site, country, device and browser type, and load speed; it never receives what you write or your photos.</li>
     <li><b>Payment and activation.</b> Purchases are made on an external checkout page run by ${payProvEn()}, ${licOnline()?'which receives':'which, together with its payment provider, receives'} your card details; we never see them. We may receive basic purchase data (name, email, order id) for support and refunds only. ${licOnline()?'When you activate a key, the app sends the key and a generic device label (for example "Android · browser") to the license service to verify it, and never your reports or photos.':'Your activation key is checked inside the app, on your device; the key is not sent to us or to any server.'}</li>
     <li><b>Third parties.</b> Fonts load from Google Fonts, which may receive your IP address and browser type. The site host may keep standard technical logs.</li>
     <li><b>Your control.</b> Delete reports inside the app or clear site data in your browser. Backups you download stay with you. Privacy questions: ${contactEn()}</li>
@@ -1070,5 +1073,6 @@ $('#ov').addEventListener('click',e=>{ if(e.target.id==='ov') $('#ov').hidden=tr
   if(RETURN) await handleReturn(); else revalidate().catch(()=>{});
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9240240b4e5c4edcbc992afd22b65dec"}'></script>
 </body>
 </html>
