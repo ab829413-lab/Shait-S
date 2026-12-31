@@ -62,7 +62,7 @@ h1,h2,h3{margin:0;line-height:1.35;text-wrap:balance}
 .big{font-size:2.1rem;font-weight:700;line-height:1;color:var(--brand)}
 .sumrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--brand);
-  background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;text-align:center}
 .btn.ghost{background:transparent;color:var(--brand)}
 .btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
 .btn.block{width:100%}
@@ -199,7 +199,7 @@ const CONFIG = {
   APP_NAME: 'سطر وشاهد',
   FREE_LIMIT: 3,                       // عدد الشواهد المجانية
   PAY_URL: 'https://payhip.com/b/WsqY3',                        // رابط الدفع: الصق رابط الدفع الثابت من لوحة Dodo كما هو (أو رابط Payhip)
-  PRICE_TEXT: LAUNCH ? '٥ دولارات بدل ٩ حتى ١١ فبراير، دفعة واحدة' : '٩ دولارات، دفعة واحدة', // غيّره كما تريد
+  PRICE_TEXT: LAUNCH ? '٥ دولارات بدل ٩ حتى ١١ فبراير' : '٩ دولارات، دفعة واحدة', // غيّره كما تريد
   SITE_URL: '',                        // رابط موقعك بعد النشر (https://...): يعود إليه الزبون بعد الدفع ويظهر أسفل التقارير المجانية
   SUPPORT_EMAIL: 'rankliftaudits@gmail.com',                   // بريد الدعم: مطلوب لقبول حسابك في Dodo ويظهر في صفحة الدعم
   CONTACT_URL: '',                     // رابط واتساب اختياري، مثل https://wa.me/9627XXXXXXXX
